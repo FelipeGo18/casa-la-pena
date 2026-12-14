@@ -1,6 +1,6 @@
 # Casa La Peña
 
-Proyecto de vivienda campestre de una planta (15 × 15 m) en el Km 3.5 vía La Peña–Pacho.
+Proyecto de vivienda campestre de una planta (15 × 15 m) en La Peña, Cundinamarca.
 Incluye el recorrido 3D web, el modelo SketchUp y la multimedia del proyecto (planos, renders y videos).
 
 ## Estructura
