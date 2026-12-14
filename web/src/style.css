@@ -107,7 +107,7 @@ body[data-tab="media"] .tabs button.on { background: #2a231c; color: #f4efe6; }
 .lb-close { margin-left: auto; padding: 9px 13px; }
 .lb-title { font: 500 17px var(--serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lb-media { flex: 1; min-height: 0; display: grid; place-items: center; padding: 0 20px 24px; }
-.lb-media img, .lb-media video { max-width: 100%; max-height: 100%; border-radius: 8px; background: #fff; }
+.lb-media img, .lb-media video { max-width: 100%; max-height: calc(100dvh - 100px); object-fit: contain; border-radius: 8px; background: #fff; }
 
 #btn-menu { display: none; }
 
