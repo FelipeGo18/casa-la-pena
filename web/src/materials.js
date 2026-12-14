@@ -28,6 +28,27 @@ function pbr(id, tile, opts = {}, withMap = true) {
   });
 }
 
+// Esterilla de rattan tejida (con huecos reales vía transparencia)
+function caneMaterial() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, 128, 128);
+  g.strokeStyle = '#c9a675';
+  g.lineWidth = 7;
+  for (let i = -128; i < 256; i += 32) {
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 128); g.stroke();
+    g.beginPath(); g.moveTo(0, i); g.lineTo(128, i); g.stroke();
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 128, 128); g.stroke();
+    g.beginPath(); g.moveTo(i + 128, 0); g.lineTo(i, 128); g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(1 / 0.06, 1 / 0.06);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.4, roughness: 0.8, side: THREE.DoubleSide });
+}
+
 const std = (color, roughness = 0.6, metalness = 0, extra = {}) =>
   new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
 
@@ -52,7 +73,7 @@ export function makeMaterials() {
     brass: std('#c09a5b', 0.28, 1),
     black: std('#232325', 0.55, 0.1),
     steel: std('#b9bbbd', 0.25, 1),
-    mirror: std('#dfe6ea', 0.02, 1),
+    mirror: std('#aeb6b9', 0.12, 0.7, { envMapIntensity: 0.18 }), // interior: casi no refleja el cielo de afuera
     porcelain: std('#f7f7f4', 0.12, 0),
     // Textiles (texturas escaneadas: bouclé, algodón waffle, popelina, jacquard, cuero, yute)
     linenCream: pbr('curly_teddy_natural', 0.33, { color: '#fffaf2' }),          // bouclé: sofás, sillas
@@ -93,8 +114,30 @@ export function makeMaterials() {
     led: std('#ffe2b0', 0.3, 0, { emissive: '#ffbf66', emissiveIntensity: 0 }),
     opal: std('#f7efe2', 0.35, 0, { emissive: '#ffd59c', emissiveIntensity: 0 }),
   };
+  // Decoración
+  Object.assign(M, {
+    ceramicTerra: std('#b8704f', 0.85),
+    ceramicSage: std('#9aa58a', 0.45),
+    ceramicBlack: std('#2b2a28', 0.4),
+    ceramicCream: std('#ece3d3', 0.35),
+    travertine: pbr('marble_01', 1.5, { color: '#e6d3b8', roughness: 0.6 }),
+    smokedGlass: new THREE.MeshPhysicalMaterial({ color: '#8a7a68', transparent: true, opacity: 0.55, roughness: 0.08, side: THREE.DoubleSide }),
+    lanternGlass: std('#fff3d6', 0.2, 0, { emissive: '#ffbf66', emissiveIntensity: 0, transparent: true, opacity: 0.85 }),
+    cane: caneMaterial(),
+    sheer: new THREE.MeshStandardMaterial({ color: '#f4efe6', roughness: 0.95, transparent: true, opacity: 0.62, side: THREE.DoubleSide }),
+    bark: std('#5c4733', 0.9),
+    oliveLeaf: std('#7f8b66', 0.7, 0, { side: THREE.DoubleSide }),
+    snakeLeaf: std('#4f6b3c', 0.5, 0, { side: THREE.DoubleSide }),
+    pampas: std('#e3d3b4', 0.95),
+    bookA: std('#7c3b2a', 0.8), bookB: std('#2f4a4a', 0.8), bookC: std('#d9cbb0', 0.8),
+    wax: std('#f3ece0', 0.6),
+    flame: std('#ffd28a', 0.5, 0, { emissive: '#ffb04a', emissiveIntensity: 0 }),
+    rope: std('#d8c9ab', 0.9),
+  });
+  M.opal.side = THREE.DoubleSide;
+  M.opalPleat = M.opal.clone();
   M.floor.color.setRGB(1.4, 1.12, 0.95);
   M.leather.color.setRGB(1.9, 1.45, 1.1); // cuero coñac (aclara la textura base)
-  M.emissive = [M.bulb, M.led, M.opal];
+  M.emissive = [M.bulb, M.led, M.opal, M.opalPleat, M.flame, M.lanternGlass];
   return M;
 }

@@ -10,7 +10,9 @@ casa_la_peña/
 ├── modelo/                 Modelo SketchUp (.skp) con escenas por espacio
 └── web/                    Página web (Vite + Three.js)
     ├── src/
-    │   ├── house.js        La casa: muros, vanos, corredor, cubierta e interiorismo (medidas del plano)
+    │   ├── house.js        La casa: muros, vanos, corredor y cubierta (medidas del plano)
+    │   ├── interiors.js    Mobiliario por espacio (cada uno con su estilo)
+    │   ├── decor.js        Cuadros, cortinas, plantas, lámparas, cerámicas, hamaca
     │   ├── materials.js    Materiales PBR con texturas reales
     │   ├── views.js        Puntos de vista y guion del recorrido / video
     │   ├── main.js         Render, luz (día / atardecer / noche), navegación, grabación de video
@@ -30,12 +32,17 @@ npm install
 npm run dev        # abre http://localhost:5173
 ```
 
-## Cómo moverse (touchpad)
+## Cómo moverse
 
-- Toca un espacio en la barra inferior (Sala, Cocina, Suite…) para ir directo.
-- Mantén presionado el touchpad y arrastra para mirar alrededor; dos dedos para acercar o alejar.
-- Flechas ▲ ▼ ⟲ ⟳ en pantalla (o el teclado / W A S D) para caminar.
-- **Sin techo** muestra la distribución completa; **Día / Atardecer / Noche** cambia la luz.
+Funciona en computador (mouse o touchpad) y en celular.
+
+- **Ir a un espacio:** toca su nombre en la barra inferior (Sala, Cocina, Suite…).
+- **Mirar alrededor (adentro):** arrastra; giras la cabeza sin moverte, como en Street View. Sin inercia.
+- **Caminar hasta un punto:** doble clic o doble toque en el piso o en un mueble.
+- **Avanzar / retroceder:** rueda del mouse, dos dedos en el touchpad o pellizco en el celular.
+- **Teclado:** flechas o W A S D para caminar · Espacio sube la cámara · Shift la baja.
+- **Afuera** (Fachada, Aérea, Maqueta): arrastrar gira alrededor de la casa.
+- **Sin techo** muestra la distribución; **Día / Atardecer / Noche** cambia la luz.
 
 ## Videos y renders
 

@@ -105,8 +105,34 @@ body[data-tab="media"] .tabs button.on { background: #2a231c; color: #f4efe6; }
 .lightbox[hidden] { display: none; }
 .lightbox img, .lightbox video { max-width: 100%; max-height: 100%; border-radius: 8px; background: #fff; }
 
-@media (max-width: 720px) {
-  .tools { top: auto; bottom: 150px; right: 12px; }
-  .tools > button { min-width: 0; }
-  .brand h1 { font-size: 20px; }
+#btn-menu { display: none; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .brand h1 { font-size: 19px; }
+  .brand span { font-size: 9px; letter-spacing: 1.2px; }
+  .tabs button { padding: 7px 11px; font-size: 13px; }
+  #btn-menu { display: grid; place-items: center; position: fixed; right: 12px; top: 62px; z-index: 7; width: 44px; height: 44px;
+    border-radius: 12px; border: 1px solid var(--line); background: var(--glass-strong); backdrop-filter: blur(10px); font-size: 20px; }
+  .tools { top: 114px; right: 12px; display: none; background: var(--glass-strong); padding: 10px; border-radius: 16px; border: 1px solid var(--line); }
+  body.menu-open .tools { display: flex; }
+  .tools > button { min-width: 170px; padding: 11px 14px; }
+  .tools .round { width: 100%; height: auto; border-radius: 12px; padding: 11px 14px; text-align: left; }
+  .tools .round::after { content: ' Cómo moverse'; font-weight: 400; }
+  .bottom { padding: 0 10px calc(10px + env(safe-area-inset-bottom)); }
+  #room-label { font-size: 22px; margin-bottom: 6px; }
+  .chips { padding-right: 0; gap: 6px; }
+  .chip { padding: 9px 13px; font-size: 13px; }
+  .pad { right: 10px; bottom: 104px; grid-template-columns: repeat(3, 40px) 40px; grid-template-rows: repeat(2, 40px); gap: 5px; }
+  .pad button { font-size: 16px; }
+  #help .card { margin: 14px; padding: 20px; }
+  #help ul { font-size: 14px; }
+  #gallery { padding: 86px 12px 40px; }
+  .g-head h2 { font-size: 30px; }
+  .g-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .g-card figcaption { font-size: 12px; padding: 8px 10px; }
+  #btn-video { display: none; }
 }
+body[data-tab="media"] #btn-menu, body[data-tab="media"].menu-open .tools { display: none; }
+body.noui #btn-menu { display: none; }
