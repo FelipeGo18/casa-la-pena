@@ -99,9 +99,15 @@ body[data-tab="media"] .tabs button.on { background: #2a231c; color: #f4efe6; }
 .drop.over { border-color: var(--accent); background: #efe6d6; }
 .drop small { display: block; margin-top: 8px; color: #8a7c69; }
 .drop code { background: #e7dfd1; padding: 1px 6px; border-radius: 6px; }
-.lightbox { position: fixed; inset: 0; background: rgba(10,8,6,.88); display: grid; place-items: center; z-index: 40; padding: 30px; }
+.lightbox { position: fixed; inset: 0; background: #14110e; display: flex; flex-direction: column; z-index: 40; }
 .lightbox[hidden] { display: none; }
-.lightbox img, .lightbox video { max-width: 100%; max-height: 100%; border-radius: 8px; background: #fff; }
+.lb-bar { display: flex; align-items: center; gap: 12px; padding: calc(12px + env(safe-area-inset-top)) 14px 12px; color: #f6f1e8; }
+.lb-back, .lb-close { white-space: nowrap; flex: none; border: 1px solid rgba(246,241,232,.25); background: rgba(246,241,232,.1); color: #f6f1e8; border-radius: 10px; padding: 9px 16px; font-size: 15px; }
+.lb-back:hover, .lb-close:hover { background: rgba(246,241,232,.2); }
+.lb-close { margin-left: auto; padding: 9px 13px; }
+.lb-title { font: 500 17px var(--serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-media { flex: 1; min-height: 0; display: grid; place-items: center; padding: 0 20px 24px; }
+.lb-media img, .lb-media video { max-width: 100%; max-height: 100%; border-radius: 8px; background: #fff; }
 
 #btn-menu { display: none; }
 

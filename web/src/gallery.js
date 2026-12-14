@@ -54,12 +54,32 @@ export async function initGallery(root) {
   drop.ondragleave = () => drop.classList.remove('over');
   drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); };
 
+  // Visor a pantalla completa: botón Volver, ✕, tecla Esc y botón atrás del navegador / celular
   const lb = root.querySelector('.lightbox');
-  lb.onclick = () => { lb.hidden = true; lb.innerHTML = ''; };
-  function open(url, file) {
-    lb.innerHTML = isVid(file) ? `<video src="${url}" controls autoplay></video>` : `<img src="${url}" alt="" />`;
-    lb.hidden = false;
+  document.body.appendChild(lb); // fuera de la galería, para quedar encima de la barra superior
+  function close(fromHistory = false) {
+    if (lb.hidden) return;
+    lb.hidden = true;
+    lb.innerHTML = '';
+    if (!fromHistory && history.state && history.state.visor) history.back();
   }
+  function open(url, file, title) {
+    lb.innerHTML = `
+      <div class="lb-bar">
+        <button class="lb-back" type="button">← Volver</button>
+        <span class="lb-title">${title}</span>
+        <button class="lb-close" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="lb-media">${isVid(file) ? `<video src="${url}" controls autoplay playsinline></video>` : `<img src="${url}" alt="${title}" />`}</div>`;
+    lb.hidden = false;
+    history.pushState({ visor: true }, '');
+    lb.querySelector('.lb-back').onclick = () => close();
+    lb.querySelector('.lb-close').onclick = () => close();
+  }
+  // solo el fondo cierra; tocar la imagen o los controles del video no
+  lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('lb-media')) close(); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  window.addEventListener('popstate', () => close(true));
   function card(url, title, file, size) {
     const el = document.createElement('figure');
     el.className = 'g-card';
@@ -69,7 +89,7 @@ export async function initGallery(root) {
     else if (isVid(file)) media = `<video src="${url}#t=2" muted preload="metadata"></video><span class="play">▶</span>`;
     else media = `<div class="file">${file.split('.').pop().toUpperCase()}</div>`;
     el.innerHTML = `<div class="thumb">${media}</div><figcaption>${title}<small>${mb}</small></figcaption>`;
-    el.onclick = () => (isImg(file) || isVid(file) ? open(url, file) : window.open(url, '_blank'));
+    el.onclick = () => (isImg(file) || isVid(file) ? open(url, file, title) : window.open(url, '_blank'));
     return el;
   }
 }
