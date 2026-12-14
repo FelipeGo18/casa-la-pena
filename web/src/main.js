@@ -329,9 +329,10 @@ async function walkTo(clientX, clientY) {
 }
 
 // Teclado y pad en pantalla: caminar, girar, subir (Espacio) y bajar (Shift)
-const walk = { f: 0, r: 0, turn: 0, u: 0 };
-// Flechas ↑ ↓ (y Espacio / Shift) suben y bajan la cámara; W / S avanzan y retroceden; ← → giran
-const keymap = { ArrowUp: ['u', 1], KeyW: ['f', 1], ArrowDown: ['u', -1], KeyS: ['f', -1],
+const walk = { f: 0, r: 0, turn: 0, u: 0, tilt: 0 };
+// Flechas: ← → giran la cámara a los lados y ↑ ↓ la inclinan (mirar arriba / abajo), sin moverla de su sitio.
+// W / S avanzan y retroceden; Espacio / Shift suben y bajan la cámara.
+const keymap = { ArrowUp: ['tilt', 1], KeyW: ['f', 1], ArrowDown: ['tilt', -1], KeyS: ['f', -1],
   ArrowLeft: ['turn', 1], KeyA: ['r', -1], ArrowRight: ['turn', -1], KeyD: ['r', 1], KeyQ: ['turn', 1], KeyE: ['turn', -1],
   Space: ['u', 1], ShiftLeft: ['u', -1], ShiftRight: ['u', -1] };
 window.addEventListener('keydown', (e) => { const k = keymap[e.code]; if (k && !e.repeat) { walk[k[0]] = k[1]; e.preventDefault(); } });
@@ -342,7 +343,16 @@ document.querySelectorAll('[data-walk]').forEach((b) => {
   ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => (walk[axis] = 0)));
 });
 function applyWalk(dt) {
-  if (!walk.f && !walk.r && !walk.turn && !walk.u) return;
+  if (!walk.f && !walk.r && !walk.turn && !walk.u && !walk.tilt) return;
+  if (walk.tilt) {
+    // inclinar: el objetivo gira hacia arriba o abajo alrededor de la cámara (la cámara no se mueve)
+    const off = new THREE.Vector3().subVectors(controls.target, camera.position);
+    const len = off.length();
+    const yaw = Math.atan2(off.x, off.z);
+    const pitch = THREE.MathUtils.clamp(Math.asin(THREE.MathUtils.clamp(off.y / len, -1, 1)) + walk.tilt * 0.9 * dt, -1.25, 1.25);
+    off.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(len);
+    controls.target.copy(camera.position).add(off);
+  }
   const ext = mode === 'orbit';
   if (walk.u) {
     const ny = Math.min(40, Math.max(0.5, camera.position.y + walk.u * (ext ? 4 : 1.2) * dt));

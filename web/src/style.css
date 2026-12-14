@@ -47,9 +47,9 @@ body.touring #btn-tour { border-color: var(--accent); color: var(--accent); }
 /* Pad para caminar */
 .pad { position: fixed; right: 24px; bottom: 84px; display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 44px); gap: 6px; z-index: 6; }
 .pad button { background: var(--glass); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 12px; font-size: 18px; user-select: none; touch-action: none; }
-.pad [data-walk="u:1"] { grid-column: 2; grid-row: 1; }
+.pad [data-walk="tilt:1"] { grid-column: 2; grid-row: 1; }
 .pad [data-walk="turn:1"] { grid-column: 1; grid-row: 2; }
-.pad [data-walk="u:-1"] { grid-column: 2; grid-row: 2; }
+.pad [data-walk="tilt:-1"] { grid-column: 2; grid-row: 2; }
 .pad [data-walk="turn:-1"] { grid-column: 3; grid-row: 2; }
 #help kbd { background: #e7dfd1; border-radius: 5px; padding: 1px 6px; font: 600 13px var(--sans); }
 

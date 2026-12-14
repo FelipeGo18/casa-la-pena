@@ -42,8 +42,9 @@ Funciona en computador (mouse o touchpad) y en celular.
 - **Mirar alrededor (adentro):** arrastra; giras la cabeza sin moverte, como en Street View. Sin inercia.
 - **Caminar hasta un punto:** doble clic o doble toque en el piso o en un mueble.
 - **Avanzar / retroceder:** rueda del mouse, dos dedos en el touchpad o pellizco en el celular.
-- **Teclado:** ↑ sube la cámara · ↓ la baja · ← → giran · W / S avanzan y retroceden (Espacio y Shift también suben y bajan).
-- **Pantalla:** ▲ ▼ suben y bajan la cámara · ⟲ ⟳ giran.
+- **Flechas:** ← → miran a los lados y ↑ ↓ miran arriba y abajo; la cámara no se mueve de su sitio.
+- **Caminar con teclado:** W / S avanzan y retroceden · Espacio / Shift suben y bajan la cámara.
+- **Pantalla:** ▲ ▼ miran arriba y abajo · ⟲ ⟳ miran a los lados.
 - **Afuera** (Fachada, Aérea, Maqueta): arrastrar gira alrededor de la casa.
 - **Sin techo** muestra la distribución; **Día / Atardecer / Noche** cambia la luz.
 
