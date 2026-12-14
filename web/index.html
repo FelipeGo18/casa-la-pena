@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Casa La Peña · Recorrido 3D</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%A1%3C/text%3E%3C/svg%3E" />
     <meta name="description" content="Recorrido 3D, planos, renders y videos de la Casa La Peña (Km 3.5 vía La Peña–Pacho)." />
   </head>
   <body data-tab="tour">
@@ -43,6 +44,8 @@
       <button data-walk="turn:1" aria-label="Girar a la izquierda">⟲</button>
       <button data-walk="turn:-1" aria-label="Girar a la derecha">⟳</button>
       <button data-walk="f:-1" aria-label="Retroceder">▼</button>
+      <button data-walk="u:1" aria-label="Subir cámara" title="Subir (Espacio)">⇡</button>
+      <button data-walk="u:-1" aria-label="Bajar cámara" title="Bajar (Shift)">⇣</button>
     </div>
 
     <div id="help">
@@ -53,10 +56,11 @@
           <li><b>Mirar alrededor:</b> mantén presionado el touchpad (o el botón izquierdo) y arrastra.</li>
           <li><b>Acercar / alejar:</b> desliza con dos dedos, o pellizca.</li>
           <li><b>Caminar:</b> flechas ▲ ▼ ⟲ ⟳ en pantalla, o las flechas del teclado / W A S D.</li>
+          <li><b>Subir / bajar la cámara:</b> <kbd>Espacio</kbd> sube y <kbd>Shift</kbd> baja (o ⇡ ⇣ en pantalla).</li>
           <li><b>Sin techo:</b> quita la cubierta para ver toda la distribución.</li>
           <li><b>▶ Recorrido:</b> paseo automático. <b>● Grabar video:</b> lo descarga en 1080p.</li>
         </ul>
-        <small>Toca fuera para cerrar.</small>
+        <button id="help-close">Entendido</button>
       </div>
     </div>
 

@@ -200,11 +200,12 @@ async function goTo(id, { quick = false } = {}) {
 }
 
 // Caminar (teclado o botones en pantalla): mueve cámara y objetivo juntos.
-const walk = { f: 0, r: 0, turn: 0 };
+const walk = { f: 0, r: 0, turn: 0, u: 0 };
 const keymap = { ArrowUp: ['f', 1], KeyW: ['f', 1], ArrowDown: ['f', -1], KeyS: ['f', -1],
-  ArrowLeft: ['turn', 1], KeyA: ['r', -1], ArrowRight: ['turn', -1], KeyD: ['r', 1], KeyQ: ['turn', 1], KeyE: ['turn', -1] };
+  ArrowLeft: ['turn', 1], KeyA: ['r', -1], ArrowRight: ['turn', -1], KeyD: ['r', 1], KeyQ: ['turn', 1], KeyE: ['turn', -1],
+  Space: ['u', 1], ShiftLeft: ['u', -1], ShiftRight: ['u', -1] }; // espacio sube, shift baja
 window.addEventListener('keydown', (e) => { const k = keymap[e.code]; if (k && !e.repeat) { walk[k[0]] = k[1]; e.preventDefault(); } });
-window.addEventListener('keyup', (e) => { const k = keymap[e.code]; if (k) walk[k[0]] = 0; });
+window.addEventListener('keyup', (e) => { const k = keymap[e.code]; if (k) { walk[k[0]] = 0; e.preventDefault(); } });
 document.querySelectorAll('[data-walk]').forEach((b) => {
   const [axis, val] = b.dataset.walk.split(':');
   const on = (e) => { e.preventDefault(); walk[axis] = +val; };
@@ -213,10 +214,16 @@ document.querySelectorAll('[data-walk]').forEach((b) => {
   ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, off));
 });
 function applyWalk(dt) {
-  if (!walk.f && !walk.r && !walk.turn) return;
+  if (!walk.f && !walk.r && !walk.turn && !walk.u) return;
+  if (walk.u) {
+    const dy = walk.u * (current && current.exterior ? 4 : 1.2) * dt;
+    const ny = Math.min(40, Math.max(0.5, camera.position.y + dy));
+    controls.target.y += ny - camera.position.y;
+    camera.position.y = ny;
+  }
   const dir = new THREE.Vector3().subVectors(controls.target, camera.position);
   dir.y = 0;
-  if (dir.lengthSq() < 1e-6) return;
+  if (dir.lengthSq() < 1e-6 || (!walk.f && !walk.r && !walk.turn)) return;
   dir.normalize();
   const right = new THREE.Vector3(-dir.z, 0, dir.x);
   const speed = (current && current.exterior ? 4.5 : 1.4) * dt;
@@ -233,7 +240,7 @@ function applyWalk(dt) {
 
 /* ---------- Recorrido y grabación de video ---------- */
 let touring = false;
-async function dwell(seconds) {
+async function dwell(seconds, deg = 14) {
   // Movimiento cinematográfico: acercamiento lento + giro leve
   const p0 = camera.position.clone(), t = controls.target.clone();
   const off = new THREE.Vector3().subVectors(p0, t);
@@ -241,8 +248,8 @@ async function dwell(seconds) {
   await animate(seconds, (k) => {
     if (!touring) return;
     const e = ease(k);
-    const o = off.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(-14 * e * Math.min(1, 3.5 / dist)));
-    o.setLength(dist * (1 - 0.12 * e));
+    const o = off.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(-deg * e * Math.min(1, 3.5 / dist)));
+    o.setLength(dist * (1 - (deg ? 0.12 : 0.06) * e));
     camera.position.copy(t).add(o);
   });
 }
@@ -252,7 +259,8 @@ async function runTour() {
   for (const id of TOUR) {
     if (!touring) break;
     if (!current || current.id !== id) await goTo(id);
-    await dwell(byId[id].exterior ? 5 : 5.5);
+    const v = byId[id];
+    await dwell(v.exterior ? 5 : 5.5, v.orbit ?? (v.exterior ? 14 : 7));
   }
   touring = false;
   document.body.classList.remove('touring');
@@ -313,7 +321,8 @@ $('#btn-tour').onclick = () => (touring ? stopTour() : runTour());
 $('#btn-video').onclick = () => !touring && recordVideo();
 $('#btn-foto').onclick = snapshot;
 $('#btn-help').onclick = () => $('#help').classList.toggle('open');
-$('#help').onclick = (e) => e.target.id === 'help' && $('#help').classList.remove('open');
+$('#help').onclick = (e) => (e.target.id === 'help' || e.target.id === 'help-close') && $('#help').classList.remove('open');
+window.addEventListener('keydown', (e) => e.code === 'Escape' && $('#help').classList.remove('open'));
 document.querySelectorAll('.tabs [data-tab]').forEach((b) => (b.onclick = () => {
   document.body.dataset.tab = b.dataset.tab;
   document.querySelectorAll('.tabs [data-tab]').forEach((x) => x.classList.toggle('on', x === b));
@@ -329,6 +338,9 @@ THREE.DefaultLoadingManager.onLoad = () => {
   document.body.classList.add('ready');
   setTimeout(() => (window.__ready = true), 400);
 };
+
+// Solo para pruebas automáticas (?debug=1)
+if (params.get('debug') === '1') window.__debug = { camera, controls };
 
 resize();
 applyMood(currentMood);

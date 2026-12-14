@@ -95,17 +95,18 @@ function walls(parent, M) {
     ['Muro_N_Estar', 0, 14.8, 7.5, 'x', T, [[0.2, 7.1, 0.9, 2.7, 'win']]],
     ['Muro_O_Estar', 0, 11.31, 3.49, 'y', T, [[0.1, 3.29, 0.9, 2.7, 'win']]],
     ['Muro_N_Jacuzzi_Suite', 7.5, 14.8, 7.5, 'x', T, [[0.9, 1.8, 1.0, 2.3, 'win'], [4.7, 2.0, 0.9, 2.3, 'win']]],
-    ['Muro_E', 14.8, 0, 14.8, 'y', T, [[1.2, 1.6, 1.0, 2.3, 'win'], [5.2, 1.6, 1.0, 2.3, 'win'], [9.0, 0.8, 1.6, 2.2, 'win'], [12.2, 1.8, 0.9, 2.3, 'win']]],
+    ['Muro_E', 14.8, 0, 14.8, 'y', T, [[1.2, 1.6, 1.0, 2.3, 'win'], [5.2, 1.6, 1.0, 2.3, 'win'], [9.0, 0.8, 1.6, 2.2, 'win']]], // la suite apoya la cama en este muro
     ['Muro_S_Hab1', 11.45, 0, 3.35, 'x', T, [[0.8, 1.6, 1.0, 2.3, 'win']]],
     ['Muro_O_Casa', 1.8, 2.43, 8.76, 'y', T, [[0.77, 1.4, 1.1, 2.3, 'win'], [3.67, 1.8, 0.9, 2.3, 'win'], [6.67, 1.4, 1.0, 2.3, 'win']]],
     ['Muro_S_Casa', 2.0, 2.43, 9.25, 'x', T, [[0.6, 1.4, 1.1, 2.3, 'win'], [3.03, 1.2, 0, 2.4, 'main'], [5.0, 1.8, 0.6, 2.4, 'win'], [7.2, 1.6, 0.6, 2.4, 'win']]],
     ['Muro_Hab_Oeste', 11.25, 0, 8.0, 'y', T, [[0.8, 1.2, 1.0, 2.3, 'win'], [3.05, 0.9, 0, 2.2, 'door'], [7.0, 0.9, 0, 2.2, 'door']]],
     ['Div_Hab1_Hab2', 11.45, 3.94, 3.35, 'x', t, []],
     ['Div_Hab2_Norte', 11.45, 7.94, 3.35, 'x', t, []],
-    ['Muro_Vestier_Oeste', 11.25, 8.0, 3.0, 'y', T, []],
-    ['Div_Suite_Sur', 11.45, 10.94, 3.35, 'x', t, [[0.02, 0.7, 0, 2.2, 'door']]],
+    ['Muro_Vestier_Oeste', 11.25, 8.0, 3.0, 'y', T, [[2.1, 0.85, 0, 2.2, 'door']]], // entrada al vestier desde el hall
+    ['Div_Suite_Sur', 11.45, 10.94, 3.35, 'x', t, [[0.72, 0.8, 0, 2.2, 'door']]], // paso vestier -> suite
     ['Div_Vestier_Bano', 12.94, 8.06, 2.88, 'y', t, [[1.5, 0.75, 0, 2.2, 'door']]],
-    ['Div_Jacuzzi_Suite', 11.25, 11.0, 3.8, 'y', T, [[2.9, 0.9, 0, 2.2, 'door']]],
+    ['Div_Jacuzzi_Suite', 11.25, 11.0, 3.8, 'y', T, [[3.0, 0.75, 0, 2.2, 'door']]], // suite <-> jacuzzi
+    ['Muro_S_Jacuzzi', 7.56, 11.19, 3.69, 'x', t, [[0.7, 0.9, 0, 2.2, 'door']]], // jacuzzi cerrado, con su puerta al hall
     ['Div_Estar_Jacuzzi', 7.44, 11.31, 3.49, 'y', t, []],
     ['Muro_S_Estar', 0, 11.19, 7.5, 'x', t, [[0.4, 1.0, 0, 2.2, 'door'], [6.05, 0.9, 0, 2.2, 'door']]],
     ['Div_Hab3_Sur', 2.0, 8.19, 3.89, 'x', t, []],
@@ -245,7 +246,7 @@ function bed(parent, name, x, y, rot, w, L, M, throwMat, headH = 1.2) {
   const n = w > 1.2 ? 2 : 1;
   const pw = (w - 0.12) / n;
   for (let k = 0; k < n; k++) RB(g, `Almohada_${k}`, 0.06 + k * pw, L - 0.58, 0.56, pw - 0.04, 0.42, 0.17, M.linenWhite, 0.07);
-  RB(g, 'Cojin_Deco', w / 2 - 0.25, L - 0.72, 0.6, 0.5, 0.14, 0.32, throwMat, 0.05);
+  RB(g, 'Cojin_Deco', w / 2 - 0.25, L - 0.72, 0.6, 0.5, 0.14, 0.32, M.jacquardCream, 0.05);
   RB(g, 'Cabecero', -0.15, L - 0.07, 0, w + 0.3, 0.09, headH, M.linenCream, 0.04);
   return g;
 }
@@ -292,7 +293,7 @@ function interiors(F, M, lamps) {
     RB(so, `Cojin_Asiento_${i}`, 7.6, 3.72 + i * 0.99, FZ + 0.38, 0.68, 0.96, 0.15, M.linenCream, 0.06);
     RB(so, `Cojin_Respaldo_${i}`, 7.59, 3.78 + i * 0.99, FZ + 0.52, 0.2, 0.88, 0.42, M.linenSand, 0.08);
   }
-  [[7.75, 3.9, M.velvetTerra], [7.75, 5.15, M.velvetOlive], [7.75, 6.25, M.velvetTerra]].forEach(([x, y, m], i) =>
+  [[7.75, 3.9, M.jacquardTerra], [7.75, 5.15, M.jacquardOlive], [7.75, 6.25, M.jacquardTerra]].forEach(([x, y, m], i) =>
     RB(so, `Cojin_Deco_${i}`, x, y, FZ + 0.58, 0.14, 0.42, 0.4, m, 0.06));
   // Consola detrás del sofá con lámparas
   RB(S, 'Consola_Respaldo', 6.95, 3.9, FZ, 0.36, 2.4, 0.75, M.walnut, 0.01);
@@ -320,7 +321,7 @@ function interiors(F, M, lamps) {
   /* ---- COMEDOR ---- */
   const D = grp(F, 'Comedor');
   B(D, 'Alfombra', 2.75, 5.65, FZ, 2.4, 2.35, 0.012, M.rugWoven);
-  RB(D, 'Mesa_Tablero', 2.85, 6.35, FZ + 0.71, 2.2, 1.0, 0.05, M.walnut, 0.012);
+  RB(D, 'Mesa_Tablero', 2.85, 6.35, FZ + 0.71, 2.2, 1.0, 0.05, M.oak, 0.012);
   B(D, 'Mesa_Pata_O', 3.1, 6.5, FZ, 0.08, 0.7, 0.71, M.walnutDark);
   B(D, 'Mesa_Pata_E', 4.72, 6.5, FZ, 0.08, 0.7, 0.71, M.walnutDark);
   B(D, 'Camino_Mesa', 3.4, 6.72, FZ + 0.76, 1.1, 0.28, 0.004, M.linenSand);
@@ -368,7 +369,7 @@ function interiors(F, M, lamps) {
     cyl(st, 'Base', 0, 0, 0, 0.2, 0.02, M.brass, 32);
     cyl(st, 'Poste', 0, 0, 0.02, 0.022, 0.58, M.brass, 12);
     cyl(st, 'Aro', 0, 0, 0.25, 0.16, 0.015, M.brass, 32);
-    RB(st, 'Asiento', -0.19, -0.19, 0.6, 0.38, 0.38, 0.09, M.linenCream, 0.04);
+    RB(st, 'Asiento', -0.19, -0.19, 0.6, 0.38, 0.38, 0.09, M.leather, 0.04);
   });
   [3.6, 4.2].forEach((x, i) => {
     cyl(K, `Cable_Isla_${i}`, x, 4.62, FZ + 1.77, 0.004, H - 1.77, M.black, 6, 0.004, false);
@@ -386,7 +387,7 @@ function interiors(F, M, lamps) {
   RB(h1, 'Escritorio', 14.3, 1.2, FZ + 0.72, 0.5, 1.4, 0.04, M.walnut, 0.008);
   B(h1, 'Escritorio_Pata_1', 14.32, 1.25, FZ, 0.46, 0.04, 0.72, M.brass);
   B(h1, 'Escritorio_Pata_2', 14.32, 2.51, FZ, 0.46, 0.04, 0.72, M.brass);
-  armchair(h1, 'Silla_Escritorio', 14.0, 1.9, 90, M.linenSage, M, 0.75);
+  armchair(h1, 'Silla_Escritorio', 14.0, 1.9, 90, M.leather, M, 0.75);
   plant(h1, 'Planta_Hab1', 11.75, 0.55, FZ, M, 0.9, 13);
 
   /* ---- HABITACIÓN 2 (dos sencillas) ---- */
@@ -398,7 +399,7 @@ function interiors(F, M, lamps) {
   const cl = grp(h2, 'Closet');
   B(cl, 'Cuerpo', 12.4, 7.34, FZ, 2.4, 0.6, 2.4, M.walnut);
   for (let k = 0; k < 4; k++) B(cl, `Tirador_${k}`, 12.68 + k * 0.6, 7.33, FZ + 0.9, 0.015, 0.012, 0.6, M.brass);
-  RB(h2, 'Banca_Ventana', 14.3, 5.2, FZ, 0.5, 1.6, 0.45, M.linenCream, 0.04);
+  RB(h2, 'Banca_Ventana', 14.3, 5.2, FZ, 0.5, 1.6, 0.45, M.leather, 0.04);
 
   /* ---- HABITACIÓN 3 (dos sencillas) ---- */
   const h3 = grp(F, 'Hab3');
@@ -410,30 +411,37 @@ function interiors(F, M, lamps) {
   RB(h3, 'Escritorio', 2.1, 8.31, FZ + 0.72, 1.3, 0.55, 0.04, M.walnut, 0.008);
   B(h3, 'Cajonera', 2.1, 8.31, FZ, 0.45, 0.55, 0.72, M.walnutDark);
 
-  /* ---- SUITE (cama king) ---- */
+  /* ---- SUITE (cama king, cabecero contra el muro este, como en el plano) ---- */
   const su = grp(F, 'Suite');
-  B(su, 'Alfombra', 12.2, 12.1, FZ, 2.6, 2.6, 0.012, M.rugSand);
-  B(su, 'Fondo_Cabecero', 12.2, 11.06, FZ, 2.6, 0.03, H, M.walnutDark);
-  for (let k = 0; k < 32; k++) B(su, `Liston_${k}`, 12.22 + k * 0.08, 11.09, FZ, 0.04, 0.035, H, M.walnut);
-  bed(su, 'Cama_King', 14.4, 13.21, 180, 1.8, 2.1, M, M.velvetTerra, 1.35);
-  nightstand(su, 'Mesa_Noche_1', 12.62, 11.51, 180, M, lamps, false, 0.4);
-  nightstand(su, 'Mesa_Noche_2', 14.8, 11.51, 180, M, lamps, false, 0.4);
-  pendantGlobe(su, 'Colgante_1', 12.42, 11.34, FZ + 1.05, 0.11, M.opal, M, lamps, 5);
-  pendantGlobe(su, 'Colgante_2', 14.6, 11.34, FZ + 1.05, 0.11, M.opal, M, lamps, 5);
-  RB(su, 'Banca_Pie_Cama', 12.75, 13.35, FZ + 0.06, 1.5, 0.45, 0.4, M.velvetTerra, 0.05);
-  B(su, 'Banca_Patas', 12.8, 13.4, FZ, 1.4, 0.35, 0.06, M.brass);
-  armchair(su, 'Butaca_Suite', 12.0, 14.1, 38, M.velvetOlive, M);
-  cyl(su, 'Mesa_Auxiliar', 12.65, 14.45, FZ, 0.2, 0.5, M.marble, 40);
-  plant(su, 'Planta_Suite', 14.45, 14.45, FZ, M, 1.15, 17);
+  B(su, 'Alfombra', 12.2, 11.75, FZ, 2.45, 2.5, 0.012, M.rugSand);
+  B(su, 'Fondo_Cabecero', 14.77, 11.4, FZ, 0.03, 3.2, H, M.walnutDark);
+  for (let k = 0; k < 40; k++) B(su, `Liston_${k}`, 14.735, 11.42 + k * 0.08, FZ, 0.035, 0.04, H, M.walnut);
+  bed(su, 'Cama_King', 12.63, 13.95, -90, 1.9, 2.1, M, M.velvetTerra, 1.35);
+  nightstand(su, 'Mesa_Noche_1', 14.33, 12.0, -90, M, lamps, true, 0.45);
+  nightstand(su, 'Mesa_Noche_2', 14.33, 14.45, -90, M, lamps, true, 0.45);
+  pendantGlobe(su, 'Colgante_1', 14.5, 11.78, FZ + 1.1, 0.11, M.opal, M, lamps, 5);
+  pendantGlobe(su, 'Colgante_2', 14.5, 14.22, FZ + 1.1, 0.11, M.opal, M, lamps, 5);
+  RB(su, 'Banca_Pie_Cama', 12.1, 12.25, FZ + 0.06, 0.45, 1.5, 0.4, M.leather, 0.05);
+  B(su, 'Banca_Patas', 12.15, 12.3, FZ, 0.35, 1.4, 0.06, M.brass);
+  // Escritorio y cómoda sobre el muro oeste
+  RB(su, 'Escritorio', 11.45, 11.6, FZ + 0.74, 0.55, 1.2, 0.04, M.walnut, 0.008);
+  B(su, 'Escritorio_Pata_1', 11.47, 11.62, FZ, 0.5, 0.04, 0.74, M.brass);
+  B(su, 'Escritorio_Pata_2', 11.47, 12.74, FZ, 0.5, 0.04, 0.74, M.brass);
+  lathe(su, 'Lampara_Escritorio', [[0, 0.07], [0.3, 0.03], [0.31, 0.13], [0.5, 0.09]], 11.7, 11.8, FZ + 0.78, M.brass);
+  armchair(su, 'Silla_Escritorio', 12.25, 12.2, -90, M.leather, M, 0.75);
+  RB(su, 'Comoda', 11.45, 13.0, FZ, 0.5, 0.85, 0.85, M.walnut, 0.01);
+  B(su, 'Espejo_Comoda', 11.46, 13.05, FZ + 1.05, 0.01, 0.75, 1.0, M.mirror);
+  armchair(su, 'Butaca_Lectura', 13.2, 14.35, 0, M.velvetOlive, M);
+  cyl(su, 'Mesa_Auxiliar', 13.9, 14.45, FZ, 0.2, 0.5, M.marble, 40);
+  plant(su, 'Planta_Suite', 11.8, 11.4, FZ, M, 1.0, 17);
 
-  /* ---- VESTIER ---- */
+  /* ---- VESTIER (entrada desde el hall, paso a la suite) ---- */
   const ve = grp(F, 'Vestier');
-  B(ve, 'Closet_Oeste', 11.45, 8.1, FZ, 0.6, 2.75, 2.4, M.walnut);
-  for (let k = 0; k < 4; k++) B(ve, `Repisa_LED_${k}`, 12.05, 8.2 + k * 0.65, FZ + 1.6, 0.006, 0.55, 0.02, M.led, false);
+  B(ve, 'Closet_Oeste', 11.45, 8.1, FZ, 0.6, 1.85, 2.4, M.walnut);
+  for (let k = 0; k < 3; k++) B(ve, `Repisa_LED_${k}`, 12.05, 8.2 + k * 0.6, FZ + 1.6, 0.006, 0.5, 0.02, M.led, false);
   B(ve, 'Closet_Sur', 12.05, 8.06, FZ, 0.89, 0.55, 2.4, M.walnutDark);
-  B(ve, 'Isla_Cajonera', 12.2, 9.0, FZ, 0.6, 0.9, 0.9, M.walnut);
-  B(ve, 'Isla_Tapa', 12.18, 8.98, FZ + 0.9, 0.64, 0.94, 0.03, M.marble);
-  B(ve, 'Espejo', 12.88, 10.3, FZ + 0.2, 0.01, 0.55, 1.9, M.mirror);
+  RB(ve, 'Puff', 12.3, 9.3, FZ, 0.45, 0.45, 0.42, M.leather, 0.05);
+  B(ve, 'Espejo', 12.88, 10.35, FZ + 0.2, 0.01, 0.5, 1.9, M.mirror);
 
   /* ---- BAÑO SUITE ---- */
   const bs = grp(F, 'Bano_Suite');
@@ -482,14 +490,16 @@ function interiors(F, M, lamps) {
   RB(jz, 'Borde_E', 9.56, 12.89, FZ + 0.3, 0.14, 1.62, 0.45, M.porcelain, 0.04);
   B(jz, 'Agua', 7.94, 12.89, FZ + 0.36, 1.62, 1.62, 0.3, M.water, false);
   B(jz, 'Escalon_Teca', 8.2, 12.1, FZ, 1.1, 0.3, 0.15, M.teak);
-  for (let k = 0; k < 14; k++) B(jz, `Celosia_${k}`, 7.62 + k * 0.1, 11.27, FZ, 0.04, 0.045, H, M.walnut);
+  // Puerta del jacuzzi (abierta hacia adentro)
+  B(jz, 'Puerta_Jacuzzi', 9.11, 11.31, FZ, 0.04, 0.86, 2.15, M.walnutDark);
+  cyl(jz, 'Pomo_Jacuzzi', 9.09, 12.05, FZ + 1.0, 0.02, 0.12, M.brass, 12);
   [0, 1, 2].forEach((k) => cyl(jz, `Vela_${k}`, 9.85, 13.0 + k * 0.25, FZ + 0.3, 0.04, 0.08 + 0.04 * k, M.porcelain, 20));
   B(jz, 'Tumbona_Patas', 10.3, 12.2, FZ, 0.55, 1.6, 0.15, M.walnutDark);
   B(jz, 'Tumbona_Base', 10.25, 12.1, FZ + 0.15, 0.65, 1.8, 0.12, M.teak);
   RB(jz, 'Tumbona_Colchon', 10.27, 12.12, FZ + 0.27, 0.61, 1.76, 0.08, M.linenWhite, 0.035);
   B(jz, 'Toallero', 11.05, 12.0, FZ + 0.2, 0.12, 0.6, 1.2, M.teak);
   RB(jz, 'Toallas', 10.98, 12.1, FZ + 0.9, 0.08, 0.4, 0.3, M.linenWhite, 0.02);
-  plant(jz, 'Planta_Jacuzzi_1', 10.85, 14.45, FZ, M, 1.2, 19);
+  plant(jz, 'Planta_Jacuzzi_1', 10.5, 14.4, FZ, M, 1.2, 19);
   plant(jz, 'Planta_Jacuzzi_2', 7.75, 12.15, FZ, M, 0.8, 23);
   pendantGlobe(jz, 'Lampara_Rattan', 8.75, 13.7, FZ + 1.45, 0.2, M.rattan, M, lamps, 6);
 
@@ -502,7 +512,7 @@ function interiors(F, M, lamps) {
   RB(sm, 'Brazo_O', 1.0, 11.4, FZ + 0.08, 0.2, 1.15, 0.6, M.velvetOlive, 0.06);
   RB(sm, 'Brazo_E', 4.2, 11.4, FZ + 0.08, 0.2, 1.15, 0.6, M.velvetOlive, 0.06);
   for (let i = 0; i < 3; i++) RB(sm, `Cojin_${i}`, 1.22 + i * 0.99, 11.63, FZ + 0.38, 0.96, 0.9, 0.14, M.linenSage, 0.06);
-  [[1.4, M.velvetTerra], [2.5, M.linenCream], [3.7, M.velvetTerra]].forEach(([x, m], i) =>
+  [[1.4, M.jacquardTerra], [2.5, M.jacquardCream], [3.7, M.jacquardTerra]].forEach(([x, m], i) =>
     RB(sm, `Cojin_Deco_${i}`, x, 11.68, FZ + 0.56, 0.42, 0.14, 0.4, m, 0.06));
   cyl(ea, 'Mesa_Centro_Teca', 2.7, 13.2, FZ, 0.5, 0.36, M.teak, 64);
   lathe(ea, 'Bandeja', [[0, 0.18], [0.03, 0.2]], 2.6, 13.1, FZ + 0.36, M.brass);

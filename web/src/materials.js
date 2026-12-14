@@ -42,8 +42,9 @@ export function makeMaterials() {
     roof: pbr('clay_roof_tiles', 4.0, { side: THREE.DoubleSide }),
     ceiling: pbr('wood_floor', 1.7, { color: '#e2b98f' }),
     // Maderas
-    walnut: pbr('walnut_veneer', 1.8),
-    walnutDark: pbr('walnut_veneer', 1.8, { color: '#7d5c46' }),
+    walnut: pbr('black_walnut_veneer_02', 1.0),
+    walnutDark: pbr('black_walnut_veneer_02', 1.0, { color: '#8c6a52' }),
+    oak: pbr('oak_veneer_01', 1.83),
     frame: pbr('walnut_veneer', 1.8, { color: '#8a674f' }),
     teak: pbr('teak_veneer', 1.0),
     // Piedra / metales
@@ -53,18 +54,22 @@ export function makeMaterials() {
     steel: std('#b9bbbd', 0.25, 1),
     mirror: std('#dfe6ea', 0.02, 1),
     porcelain: std('#f7f7f4', 0.12, 0),
-    // Textiles
-    linenCream: pbr('rough_linen', 0.27, { color: '#e9dfcd' }, false),
-    linenWhite: pbr('rough_linen', 0.27, { color: '#fbfaf7' }, false),
-    linenSand: pbr('rough_linen', 0.27, { color: '#d9ccb6' }, false),
-    linenOlive: pbr('rough_linen', 0.27, { color: '#8c9064' }, false),
-    linenSage: pbr('rough_linen', 0.27, { color: '#a9ae8a' }, false),
-    linenBlue: pbr('rough_linen', 0.27, { color: '#8a9aa6' }, false),
-    velvetTerra: pbr('velour_velvet', 0.28, { color: '#9c5236', roughness: 0.8 }, false),
-    velvetOlive: pbr('velour_velvet', 0.28, { color: '#5f6340', roughness: 0.8 }, false),
-    rugSand: pbr('rough_linen', 0.5, { color: '#d6c8ad' }, false),
-    rugWoven: pbr('rough_linen', 0.8, { color: '#b8a17f' }, false),
-    rugJute: pbr('rough_linen', 0.6, { color: '#b49668' }, false),
+    // Textiles (texturas escaneadas: bouclé, algodón waffle, popelina, jacquard, cuero, yute)
+    linenCream: pbr('curly_teddy_natural', 0.33, { color: '#fffaf2' }),          // bouclé: sofás, sillas
+    linenWhite: pbr('waffle_pique_cotton', 0.28, { color: '#fbfaf6' }, false),   // colchón, almohadas
+    linenSand: pbr('stretch_poplin', 0.29, { color: '#ddd0ba' }, false),         // edredón
+    linenOlive: pbr('poly_wool_herringbone', 0.27, { color: '#868b5e' }, false),
+    linenSage: pbr('curly_teddy_natural', 0.33, { color: '#c9cfae' }),
+    linenBlue: pbr('poly_wool_herringbone', 0.27, { color: '#8798a4' }, false),
+    velvetTerra: pbr('scuba_suede', 0.28, { color: '#a4573a', roughness: 0.75 }, false),
+    velvetOlive: pbr('scuba_suede', 0.28, { color: '#62663f', roughness: 0.75 }, false),
+    jacquardTerra: pbr('quatrefoil_jacquard_fabric', 0.28, { color: '#b86a48' }, false),
+    jacquardOlive: pbr('quatrefoil_jacquard_fabric', 0.28, { color: '#7f845a' }, false),
+    jacquardCream: pbr('quatrefoil_jacquard_fabric', 0.28, { color: '#e8dcc6' }, false),
+    leather: pbr('brown_leather', 0.4, { color: '#ffe2c8' }),
+    rugSand: pbr('poly_wool_herringbone', 0.4, { color: '#ddd0b8' }, false),
+    rugWoven: pbr('hessian_380', 0.35, { color: '#efe3d0' }),
+    rugJute: pbr('hessian_380', 0.27),
     // Otros
     glass: new THREE.MeshPhysicalMaterial({
       color: '#dfeef2', transparent: true, opacity: 0.14, roughness: 0.03,
@@ -89,6 +94,7 @@ export function makeMaterials() {
     opal: std('#f7efe2', 0.35, 0, { emissive: '#ffd59c', emissiveIntensity: 0 }),
   };
   M.floor.color.setRGB(1.4, 1.12, 0.95);
+  M.leather.color.setRGB(1.9, 1.45, 1.1); // cuero coñac (aclara la textura base)
   M.emissive = [M.bulb, M.led, M.opal];
   return M;
 }
