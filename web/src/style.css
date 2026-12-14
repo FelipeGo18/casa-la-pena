@@ -45,14 +45,12 @@ body.touring #btn-tour { border-color: var(--accent); color: var(--accent); }
 .chip.on { background: var(--ink); color: #1d1813; border-color: var(--ink); }
 
 /* Pad para caminar */
-.pad { position: fixed; right: 24px; bottom: 84px; display: grid; grid-template-columns: repeat(3, 44px) 44px; grid-template-rows: repeat(2, 44px); gap: 6px; z-index: 6; }
+.pad { position: fixed; right: 24px; bottom: 84px; display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 44px); gap: 6px; z-index: 6; }
 .pad button { background: var(--glass); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 12px; font-size: 18px; user-select: none; touch-action: none; }
-.pad [data-walk="f:1"] { grid-column: 2; grid-row: 1; }
+.pad [data-walk="u:1"] { grid-column: 2; grid-row: 1; }
 .pad [data-walk="turn:1"] { grid-column: 1; grid-row: 2; }
-.pad [data-walk="f:-1"] { grid-column: 2; grid-row: 2; }
+.pad [data-walk="u:-1"] { grid-column: 2; grid-row: 2; }
 .pad [data-walk="turn:-1"] { grid-column: 3; grid-row: 2; }
-.pad [data-walk="u:1"] { grid-column: 4; grid-row: 1; margin-left: 8px; }
-.pad [data-walk="u:-1"] { grid-column: 4; grid-row: 2; margin-left: 8px; }
 #help kbd { background: #e7dfd1; border-radius: 5px; padding: 1px 6px; font: 600 13px var(--sans); }
 
 /* Ayuda */
@@ -124,7 +122,7 @@ body[data-tab="media"] .tabs button.on { background: #2a231c; color: #f4efe6; }
   #room-label { font-size: 22px; margin-bottom: 6px; }
   .chips { padding-right: 0; gap: 6px; }
   .chip { padding: 9px 13px; font-size: 13px; }
-  .pad { right: 10px; bottom: 104px; grid-template-columns: repeat(3, 40px) 40px; grid-template-rows: repeat(2, 40px); gap: 5px; }
+  .pad { right: 10px; bottom: 104px; grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(2, 40px); gap: 5px; }
   .pad button { font-size: 16px; }
   #help .card { margin: 14px; padding: 20px; }
   #help ul { font-size: 14px; }

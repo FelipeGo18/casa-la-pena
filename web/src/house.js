@@ -7,6 +7,8 @@ import { interiors } from './interiors.js';
 // origen en C13 (esquina frente-izquierda), x hacia la derecha (este), y hacia el fondo (norte).
 export const FZ = 0.3; // nivel de piso terminado
 export const H = 2.7;  // altura libre
+// Todas las puertas y pasos (para verificar que ningún mueble las bloquee)
+export const DOORS = [];
 
 export function buildHouse(scene, M) {
   const root = grp(scene, 'Casa_La_Pena');
@@ -17,6 +19,7 @@ export function buildHouse(scene, M) {
     furniture: grp(root, 'Mobiliario'),
   };
   const lamps = [];
+  lamps.lateLights = []; // luces de modelos 3D que cargan después
   site(L.structure, M);
   walls(L.structure, M);
   porch(L.structure, M);
@@ -81,7 +84,10 @@ function wall(parent, name, x0, y0, L, axis, t, ops, M) {
     if (sill > 0) seg(`Antepecho_${i}`, s, w, 0, sill);
     if (head < H) seg(`Dintel_${i}`, s, w, head, H - head);
     if (kind === 'win') windowFrame(E, axis, x0, y0, t, s, w, sill, head, M);
-    else if (kind === 'door' || kind === 'main') doorFrame(E, axis, x0, y0, t, s, w, head, M);
+    else if (kind === 'door' || kind === 'main') {
+      doorFrame(E, axis, x0, y0, t, s, w, head, M);
+      DOORS.push(axis === 'x' ? { name, x0: x0 + s, x1: x0 + s + w, y0, y1: y0 + t } : { name, x0, x1: x0 + t, y0: y0 + s, y1: y0 + s + w });
+    }
     pos = s + w;
   });
   seg('Tramo_fin', pos, L - pos, 0, H);

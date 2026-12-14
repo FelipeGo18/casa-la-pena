@@ -4,6 +4,7 @@ import {
   painting, curtains, plantX, vase, books, candles, tray, roundMirror, throwBlanket,
   tableLamp, tripodLamp, pendant, linearChandelier, sconce, lantern, hammock,
 } from './decor.js';
+import { model } from './models.js';
 
 // Interiorismo de la Casa La Peña. Cada espacio tiene su propio mobiliario y sus lámparas.
 const FZ = 0.3, H = 2.7, CEIL = FZ + H;
@@ -166,29 +167,26 @@ export function interiors(F, M, lamps) {
   B(S, 'Fondo_Listones', 11.2, 4.1, FZ, 0.05, 2.75, H, M.walnutDark);
   for (let k = 0; k < 34; k++) B(S, `Liston_${k}`, 11.165, 4.12 + k * 0.08, FZ, 0.035, 0.04, H, M.walnut);
   B(S, 'Pantalla_TV', 11.13, 4.8, FZ + 1.05, 0.035, 1.45, 0.82, M.screen);
-  RB(S, 'Consola_TV', 10.72, 4.45, FZ + 0.3, 0.42, 2.1, 0.32, M.walnutDark, 0.01);
-  B(S, 'LED_Consola', 10.72, 4.45, FZ + 0.29, 0.42, 2.1, 0.008, M.led, false);
-  books(S, 'Libros_TV', 10.95, 4.75, FZ + 0.62, M, 3, 90);
-  vase(S, 'Jarron_TV', 10.92, 6.2, FZ + 0.62, 'globo', M);
-  candles(S, 'Velas_TV', 10.92, 5.7, FZ + 0.62, M, lamps);
+  // Mueble de TV de listones (modelo real) contra la pared de listones
+  model(S, 'modern_wooden_cabinet', 10.96, 5.475, FZ, { rot: -90, fit: 2.2 });
+  model(S, 'brass_vase_01', 10.95, 4.7, FZ + 0.62, { height: 0.5 });
+  model(S, 'ceramic_vase_03', 10.95, 6.25, FZ + 0.62);
+  candles(S, 'Velas_TV', 10.95, 5.9, FZ + 0.62, M, lamps);
   B(S, 'Alfombra', 7.15, 3.35, FZ, 3.4, 3.7, 0.012, M.rugSand);
   sofaL(S, M);
   // Consola detrás del sofá
   RB(S, 'Consola_Respaldo', 6.95, 3.9, FZ, 0.36, 2.4, 0.75, M.oak, 0.01);
   tableLamp(S, 'Lampara_Consola', 7.13, 4.35, FZ + 0.75, 'ceramica', M, lamps, 5);
-  vase(S, 'Jarron_Consola', 7.13, 5.2, FZ + 0.75, 'botella', M);
+  model(S, 'ceramic_vase_01', 7.13, 5.2, FZ + 0.75);
   books(S, 'Libros_Consola', 7.13, 5.9, FZ + 0.75, M, 4, 90);
   // Mesas de centro anidadas: mármol + travertino
-  cyl(S, 'Mesa_Centro_Pedestal', 9.35, 5.2, FZ, 0.3, 0.34, M.walnutDark, 48, 0.22);
-  cyl(S, 'Mesa_Centro_Marmol', 9.35, 5.2, FZ + 0.34, 0.6, 0.05, M.marble, 64);
-  cyl(S, 'Mesa_Auxiliar_Travertino', 10.0, 5.85, FZ, 0.26, 0.3, M.travertine, 48);
-  tray(S, 'Bandeja', 9.2, 5.1, FZ + 0.39, M);
-  vase(S, 'Cuenco_Mesa', 9.5, 5.35, FZ + 0.39, 'cuenco', M, 0.8);
-  books(S, 'Libros_Mesa', 9.15, 5.45, FZ + 0.39, M, 3, -15);
-  // Butacas lounge de nogal y cuero
-  loungeChair(S, 'Butaca_Lounge_1', 9.6, 3.05, 187, M);
-  loungeChair(S, 'Butaca_Lounge_2', 10.55, 3.45, 214, M);
-  cyl(S, 'Puff_Yute', 10.2, 6.5, FZ, 0.28, 0.38, M.rugJute, 40);
+  // Mesa de centro de mármol y butacas de madera y cuero (modelos reales).
+  // Las butacas quedan fuera del paso a la Habitación 1 (puerta en y 3.05-3.95) y a la Habitación 2.
+  model(S, 'coffee_table_round_01', 9.45, 5.3, FZ);
+  model(S, 'wooden_bowl_01', 9.3, 5.2, FZ + 0.49);
+  books(S, 'Libros_Mesa', 9.7, 5.5, FZ + 0.49, M, 3, -15);
+  model(S, 'modern_arm_chair_01', 9.95, 3.3, FZ, { rot: 200 });
+  model(S, 'modern_arm_chair_01', 9.9, 7.2, FZ, { rot: -13 });
   // Mesa auxiliar junto al brazo del sofá
   cyl(S, 'Mesa_Lateral', 7.85, 7.2, FZ, 0.22, 0.52, M.walnut, 40, 0.2);
   candles(S, 'Velas_Lateral', 7.85, 7.2, FZ + 0.52, M);
@@ -200,8 +198,7 @@ export function interiors(F, M, lamps) {
   lamps.push({ obj: S, local: P(8.45, 7.45, FZ + 1.7), intensity: 6, distance: 5 });
   painting(S, 'Cuadro_Sala', 8.65, 7.94, FZ + 1.75, 1.6, 1.0, 'S', 'abstracto', 4, M, 'walnut', lamps);
   curtains(S, 'Cortinas_Sala', 7.0, 2.63, 'x', 3.8, 'N', M, 0.38);
-  plantX(S, 'Ficus_Sala', 10.75, 3.0, FZ, 'ficus', M, 1.1, 3, 'basket');
-  plantX(S, 'Monstera_Sala', 10.8, 7.45, FZ, 'monstera', M, 1.0, 7, 'black');
+  plantX(S, 'Ficus_Sala', 6.85, 3.05, FZ, 'ficus', M, 1.1, 3, 'basket');
   [[8.0, 4.0], [9.6, 4.0], [8.0, 6.4], [9.6, 6.4]].forEach(([x, y], i) => cyl(S, `Spot_${i}`, x, y, CEIL - 0.012, 0.045, 0.012, M.bulb, 16, 0.045, false));
 
   /* ---------- COMEDOR ---------- */
@@ -216,18 +213,18 @@ export function interiors(F, M, lamps) {
   candles(D, 'Velas_Mesa', 4.5, 6.86, FZ + 0.764, M);
   vase(D, 'Jarron_Mesa', 3.45, 6.86, FZ + 0.764, 'alto', M, 0.6);
   [3.25, 3.95, 4.65].forEach((x, i) => {
-    curvedChair(D, `Silla_S_${i + 1}`, x, 6.05, 180, M);
-    curvedChair(D, `Silla_N_${i + 1}`, x, 7.65, 0, M);
+    model(D, 'dining_chair_02', x, 6.02, FZ, { rot: 180 });
+    model(D, 'dining_chair_02', x, 7.68, FZ, { rot: 0 });
   });
-  linearChandelier(D, 'Arana_Lineal', 3.95, 6.86, 1.7, M, lamps, CEIL);
+  [3.3, 3.95, 4.6].forEach((x) => model(D, 'modern_ceiling_lamp_01', x, 6.86, CEIL, { hang: true, lamp: { intensity: 6, distance: 4 } }, lamps));
   const A = grp(D, 'Aparador');
   RB(A, 'Cuerpo', 2.0, 5.75, FZ + 0.12, 0.45, 1.6, 0.66, M.walnut, 0.01);
   for (let k = 0; k < 4; k++) B(A, `Puerta_${k}`, 2.45, 5.77 + k * 0.4, FZ + 0.15, 0.008, 0.38, 0.6, M.walnutDark);
   for (let k = 0; k < 4; k++) B(A, `Tirador_${k}`, 2.455, 5.94 + k * 0.4, FZ + 0.6, 0.01, 0.04, 0.012, M.brass);
   B(A, 'Zocalo', 2.05, 5.8, FZ, 0.35, 1.5, 0.12, M.black);
   tableLamp(A, 'Lampara_Aparador', 2.22, 6.0, FZ + 0.78, 'laton', M, lamps, 4);
-  vase(A, 'Jarron_Aparador_1', 2.22, 6.75, FZ + 0.78, 'globo', M);
-  vase(A, 'Jarron_Aparador_2', 2.22, 7.05, FZ + 0.78, 'botella', M, 0.8);
+  model(A, 'ceramic_vase_02', 2.22, 6.75, FZ + 0.78);
+  model(A, 'ceramic_vase_04', 2.22, 7.1, FZ + 0.78);
   painting(D, 'Cuadro_Comedor', 3.95, 8.19, FZ + 1.85, 1.8, 0.9, 'S', 'arcos', 2, M, 'brass', lamps);
   plantX(D, 'Olivo_Comedor', 5.55, 7.85, FZ, 'olivo', M, 0.95, 11, 'terracotta');
 
@@ -258,17 +255,9 @@ export function interiors(F, M, lamps) {
   B(I, 'Tapa', 3.05, 4.2, FZ + 0.86, 1.7, 0.85, 0.05, M.marble);
   B(I, 'Cascada_O', 3.05, 4.2, FZ, 0.05, 0.85, 0.86, M.marble);
   B(I, 'Cascada_E', 4.7, 4.2, FZ, 0.05, 0.85, 0.86, M.marble);
-  cyl(I, 'Frutero', 3.5, 4.55, FZ + 0.91, 0.17, 0.05, M.teak, 40, 0.2);
-  [[3.45, 4.5, 0.05], [3.55, 4.6, 0.045], [3.42, 4.62, 0.045]].forEach(([x, y, r], i) => sphere(I, `Fruta_${i}`, x, y, FZ + 0.95, r, i ? M.ceramicSage : M.ceramicTerra));
+  model(I, 'wooden_bowl_01', 3.55, 4.6, FZ + 0.91);
   vase(I, 'Jarron_Isla', 4.3, 4.6, FZ + 0.91, 'alto', M, 0.7);
-  [3.45, 3.9, 4.35].forEach((x, i) => {
-    const st = grp(K, `Butaco_${i + 1}`, x, 5.3, FZ);
-    cyl(st, 'Base', 0, 0, 0, 0.2, 0.02, M.brass, 32);
-    cyl(st, 'Poste', 0, 0, 0.02, 0.022, 0.58, M.brass, 12);
-    cyl(st, 'Aro', 0, 0, 0.25, 0.16, 0.015, M.brass, 32);
-    RB(st, 'Asiento', -0.19, -0.19, 0.6, 0.38, 0.38, 0.09, M.leather, 0.04);
-    RB(st, 'Respaldo', -0.17, 0.13, 0.69, 0.34, 0.06, 0.16, M.leather, 0.03);
-  });
+  [3.35, 3.9, 4.45].forEach((x) => model(K, 'bar_chair_round_01', x, 5.3, FZ));
   pendant(K, 'Cupula_1', 3.55, 4.62, 'cupula', M, lamps, CEIL, 1.0);
   pendant(K, 'Cupula_2', 4.25, 4.62, 'cupula', M, lamps, CEIL, 1.0);
 
@@ -276,50 +265,42 @@ export function interiors(F, M, lamps) {
   const ea = grp(F, 'Estar_Aux');
   B(ea, 'Alfombra_Yute', 0.8, 11.85, FZ, 4.2, 2.6, 0.012, M.rugJute);
   const cs = grp(ea, 'Sofa_Curvo');
-  sector(cs, 'Base', 2.7, 13.6, FZ + 0.06, 1.15, 2.08, -145, -35, 0.34, M.velvetOlive, 0.04);
-  sector(cs, 'Respaldo', 2.7, 13.6, FZ + 0.06, 1.88, 2.1, -147, -33, 0.82, M.velvetOlive, 0.05);
-  [[-145, -110], [-107, -73], [-70, -35]].forEach(([a, b], i) => sector(cs, `Cojin_${i}`, 2.7, 13.6, FZ + 0.4, 1.17, 1.86, a + 1, b - 1, 0.14, M.velvetOlive, 0.05));
-  sector(cs, 'Zocalo', 2.7, 13.6, FZ, 1.25, 2.0, -142, -38, 0.06, M.brass, 0);
-  [[1.6, 12.12, M.jacquardTerra, -35], [2.7, 11.74, M.jacquardCream, 0], [3.8, 12.12, M.jacquardTerra, 35]].forEach(([x, y, m, r], i) => {
+  sector(cs, 'Base', 3.3, 13.6, FZ + 0.06, 1.15, 2.08, -145, -35, 0.34, M.velvetOlive, 0.04);
+  sector(cs, 'Respaldo', 3.3, 13.6, FZ + 0.06, 1.88, 2.1, -147, -33, 0.82, M.velvetOlive, 0.05);
+  [[-145, -110], [-107, -73], [-70, -35]].forEach(([a, b], i) => sector(cs, `Cojin_${i}`, 3.3, 13.6, FZ + 0.4, 1.17, 1.86, a + 1, b - 1, 0.14, M.velvetOlive, 0.05));
+  sector(cs, 'Zocalo', 3.3, 13.6, FZ, 1.25, 2.0, -142, -38, 0.06, M.brass, 0);
+  [[2.2, 12.12, M.jacquardTerra, -35], [3.3, 11.74, M.jacquardCream, 0], [4.4, 12.12, M.jacquardTerra, 35]].forEach(([x, y, m, r], i) => {
     const c = RB(cs, `Cojin_Deco_${i}`, x - 0.22, y, FZ + 0.58, 0.44, 0.14, 0.42, m, 0.07);
     c.rotation.y = THREE.MathUtils.degToRad(r);
   });
-  // Mesa de centro orgánica en teca (borde vivo)
-  const sh = new THREE.Shape();
-  sh.moveTo(-0.7, 0); sh.bezierCurveTo(-0.7, 0.42, -0.1, 0.36, 0.2, 0.4); sh.bezierCurveTo(0.6, 0.44, 0.75, 0.15, 0.68, -0.05);
-  sh.bezierCurveTo(0.62, -0.38, 0.1, -0.3, -0.2, -0.36); sh.bezierCurveTo(-0.55, -0.4, -0.7, -0.25, -0.7, 0);
-  const tg = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.012, bevelSegments: 2 });
-  tg.rotateX(-Math.PI / 2);
-  const top = new THREE.Mesh(tg, M.teak);
-  top.position.copy(P(2.7, 13.35, FZ + 0.33)); top.castShadow = top.receiveShadow = true;
-  ea.add(top);
-  cyl(ea, 'Mesa_Pata_1', 2.3, 13.35, FZ, 0.09, 0.33, M.walnutDark, 24);
-  cyl(ea, 'Mesa_Pata_2', 3.05, 13.3, FZ, 0.09, 0.33, M.walnutDark, 24);
-  books(ea, 'Libros_Mesa', 2.5, 13.4, FZ + 0.39, M, 3, 20);
-  vase(ea, 'Jarron_Mesa', 3.0, 13.3, FZ + 0.39, 'globo', M, 0.8);
-  barrelChair(ea, 'Silla_Barril_1', 1.15, 14.15, 59, M);
-  barrelChair(ea, 'Silla_Barril_2', 4.3, 14.2, -59, M);
-  cyl(ea, 'Puff_Cuero', 0.85, 12.55, FZ, 0.26, 0.4, M.leather, 40);
-  tripodLamp(ea, 'Lampara_Tripode', 0.6, 11.85, M, lamps);
-  pendant(ea, 'Tambor_Rattan', 2.7, 13.25, 'tambor', M, lamps, CEIL, 0.7);
-  painting(ea, 'Cuadro_Estar', 2.7, 11.31, FZ + 1.85, 2.0, 0.85, 'N', 'andes', 5, M, 'walnut');
+  model(ea, 'modern_coffee_table_01', 3.3, 13.35, FZ, { rot: 90 });
+  books(ea, 'Libros_Mesa', 3.05, 13.35, FZ + 0.39, M, 3, 20);
+  model(ea, 'ceramic_vase_02', 3.65, 13.35, FZ + 0.39);
+  model(ea, 'mid_century_lounge_chair', 1.5, 14.15, FZ, { rot: 59 });
+  model(ea, 'mid_century_lounge_chair', 4.95, 14.15, FZ, { rot: -59 });
+  model(ea, 'Ottoman_01', 0.95, 12.75, FZ, { rot: 90, fit: 0.7 });
+  tripodLamp(ea, 'Lampara_Tripode', 0.5, 13.3, M, lamps);
+  [2.5, 4.1].forEach((x) => model(ea, 'wooden_lantern_01', x, 14.55, FZ));
+  model(ea, 'wicker_basket_01', 0.6, 12.45, FZ, { rot: 10 });
+  pendant(ea, 'Tambor_Rattan', 3.3, 13.25, 'tambor', M, lamps, CEIL, 0.7);
+  painting(ea, 'Cuadro_Estar', 3.3, 11.31, FZ + 1.85, 2.0, 0.85, 'N', 'andes', 5, M, 'walnut');
   const bar = grp(ea, 'Bar');
-  RB(bar, 'Mueble', 6.8, 11.8, FZ, 0.62, 2.4, 0.95, M.walnutDark, 0.01);
-  for (let k = 0; k < 4; k++) B(bar, `Esterilla_${k}`, 6.79, 11.86 + k * 0.58, FZ + 0.12, 0.01, 0.54, 0.7, M.cane, false);
-  B(bar, 'Tapa', 6.78, 11.78, FZ + 0.95, 0.66, 2.44, 0.04, M.marble);
-  B(bar, 'Repisa_1', 7.1, 11.9, FZ + 1.45, 0.32, 2.2, 0.03, M.oak);
-  B(bar, 'Repisa_2', 7.1, 11.9, FZ + 1.85, 0.32, 2.2, 0.03, M.oak);
-  for (let k = 0; k < 6; k++) cyl(bar, `Botella_${k}`, 7.25, 12.1 + k * 0.32, FZ + 1.48, 0.04, 0.3, M.amber, 16, 0.025);
-  for (let k = 0; k < 5; k++) lathe(bar, `Copa_${k}`, [[0, 0.03], [0.01, 0.004], [0.1, 0.004], [0.12, 0.03], [0.2, 0.04]], 7.25, 12.2 + k * 0.4, FZ + 1.88, M.glass, 20, false);
-  tableLamp(bar, 'Lampara_Bar', 7.1, 12.15, FZ + 0.99, 'hongo', M, lamps, 3);
-  lathe(bar, 'Hielera', [[0, 0.08], [0.18, 0.1]], 7.1, 13.6, FZ + 0.99, M.brass);
+  RB(bar, 'Mueble', 6.8, 12.2, FZ, 0.62, 2.4, 0.95, M.walnutDark, 0.01);
+  for (let k = 0; k < 4; k++) B(bar, `Esterilla_${k}`, 6.79, 12.26 + k * 0.58, FZ + 0.12, 0.01, 0.54, 0.7, M.cane, false);
+  B(bar, 'Tapa', 6.78, 12.18, FZ + 0.95, 0.66, 2.44, 0.04, M.marble);
+  B(bar, 'Repisa_1', 7.1, 12.3, FZ + 1.45, 0.32, 2.2, 0.03, M.oak);
+  B(bar, 'Repisa_2', 7.1, 12.3, FZ + 1.85, 0.32, 2.2, 0.03, M.oak);
+  for (let k = 0; k < 6; k++) cyl(bar, `Botella_${k}`, 7.25, 12.5 + k * 0.32, FZ + 1.48, 0.04, 0.3, M.amber, 16, 0.025);
+  for (let k = 0; k < 5; k++) lathe(bar, `Copa_${k}`, [[0, 0.03], [0.01, 0.004], [0.1, 0.004], [0.12, 0.03], [0.2, 0.04]], 7.25, 12.6 + k * 0.4, FZ + 1.88, M.glass, 20, false);
+  tableLamp(bar, 'Lampara_Bar', 7.1, 12.55, FZ + 0.99, 'hongo', M, lamps, 3);
+  lathe(bar, 'Hielera', [[0, 0.08], [0.18, 0.1]], 7.1, 14.0, FZ + 0.99, M.brass);
   // Mesa redonda de juego con dos sillas
-  cyl(ea, 'Mesa_Juego', 5.4, 12.75, FZ + 0.72, 0.45, 0.04, M.walnut, 48);
-  cyl(ea, 'Mesa_Juego_Pie', 5.4, 12.75, FZ, 0.06, 0.72, M.walnutDark, 24, 0.05);
-  curvedChair(ea, 'Silla_Juego_1', 5.4, 12.1, 180, M, M.leather, M.oak);
-  curvedChair(ea, 'Silla_Juego_2', 5.4, 13.4, 0, M, M.leather, M.oak);
+  cyl(ea, 'Mesa_Juego', 5.75, 12.75, FZ + 0.72, 0.45, 0.04, M.walnut, 48);
+  cyl(ea, 'Mesa_Juego_Pie', 5.75, 12.75, FZ, 0.06, 0.72, M.walnutDark, 24, 0.05);
+  curvedChair(ea, 'Silla_Juego_1', 5.75, 12.1, 180, M, M.leather, M.oak);
+  curvedChair(ea, 'Silla_Juego_2', 5.75, 13.4, 0, M, M.leather, M.oak);
   plantX(ea, 'Palma_Estar', 0.6, 14.35, FZ, 'palma', M, 1.2, 29, 'basket');
-  plantX(ea, 'Sansevieria_Estar', 6.0, 14.45, FZ, 'sansevieria', M, 1.0, 31, 'black');
+  model(ea, 'potted_plant_02', 6.1, 14.35, FZ);
 
   /* ---------- JACUZZI ---------- */
   const jz = grp(F, 'Jacuzzi');
@@ -342,7 +323,7 @@ export function interiors(F, M, lamps) {
   RB(jz, 'Tumbona_Respaldo', 10.27, 13.55, FZ + 0.35, 0.61, 0.33, 0.4, M.linenWhite, 0.035).rotation.x = 0.5;
   B(jz, 'Toallero', 11.05, 12.0, FZ + 0.2, 0.12, 0.6, 1.2, M.teak);
   [0.75, 1.0].forEach((z, i) => RB(jz, `Toalla_${i}`, 10.99, 12.08, FZ + z, 0.07, 0.44, 0.22, M.linenWhite, 0.02));
-  plantX(jz, 'Palma_Jacuzzi', 10.5, 14.4, FZ, 'palma', M, 1.1, 19, 'terracotta');
+  plantX(jz, 'Palma_Jacuzzi', 9.65, 14.45, FZ + 0.3, 'palma', M, 0.8, 19, 'terracotta');
   plantX(jz, 'Monstera_Jacuzzi', 7.75, 12.15, FZ, 'monstera', M, 0.75, 23, 'cream');
   pendant(jz, 'Canasto_Jacuzzi', 8.75, 13.7, 'canasto', M, lamps, CEIL, 0.9);
 
@@ -366,11 +347,11 @@ export function interiors(F, M, lamps) {
   curvedChair(su, 'Silla_Escritorio', 12.25, 12.2, -90, M, M.leather);
   RB(su, 'Comoda', 11.45, 13.0, FZ, 0.5, 0.85, 0.85, M.walnut, 0.01);
   roundMirror(su, 'Espejo_Redondo', 11.45, 13.42, FZ + 1.6, 0.36, 'E', M);
-  vase(su, 'Jarron_Comoda', 11.68, 13.2, FZ + 0.85, 'botella', M, 0.8);
+  model(su, 'ceramic_vase_04', 11.68, 13.2, FZ + 0.85);
   tray(su, 'Bandeja_Comoda', 11.68, 13.6, FZ + 0.85, M);
   wingChair(su, 'Butaca_Orejera', 13.2, 14.3, 0, M);
-  cyl(su, 'Mesa_Auxiliar', 13.85, 14.45, FZ, 0.2, 0.5, M.marble, 40);
-  books(su, 'Libros_Auxiliar', 13.85, 14.45, FZ + 0.5, M, 2, 30);
+  model(su, 'side_table_tall_01', 13.9, 14.5, FZ);
+  model(su, 'potted_plant_04', 13.9, 14.5, FZ + 0.76);
   painting(su, 'Cuadro_Suite', 13.9, 11.06, FZ + 1.65, 1.0, 0.7, 'N', 'botanico', 6, M, 'brass');
   curtains(su, 'Cortinas_Suite', 12.2, 14.8, 'x', 2.0, 'S', M, 0.45);
   plantX(su, 'Sansevieria_Suite', 11.75, 11.32, FZ, 'sansevieria', M, 0.9, 17, 'cream');
@@ -378,15 +359,17 @@ export function interiors(F, M, lamps) {
   /* ---------- HABITACIÓN 1 ---------- */
   const h1 = grp(F, 'Hab1');
   B(h1, 'Alfombra', 12.0, 1.4, FZ, 2.5, 2.2, 0.012, M.rugSand);
-  bed(h1, 'Cama_Queen', 12.3, 3.94 - 2.05, 0, 1.6, 2.05, M, { throwMat: M.velvetTerra, head: 'capitone', headMat: M.linenCream, headH: 1.2 });
-  nightstand(h1, 'Mesa_Noche_1', 11.75, 3.94 - 0.42, 0, M, lamps, 'ceramica');
-  nightstand(h1, 'Mesa_Noche_2', 13.98, 3.94 - 0.42, 0, M, lamps, 'ceramica');
-  painting(h1, 'Cuadro_Hab1', 13.1, 3.94, FZ + 1.95, 1.2, 0.7, 'S', 'abstracto', 8, M, 'black');
+  bed(h1, 'Cama_Queen', 12.72, 3.94 - 2.05, 0, 1.6, 2.05, M, { throwMat: M.velvetTerra, head: 'capitone', headMat: M.linenCream, headH: 1.2 });
+  model(h1, 'side_table_01', 12.45, 3.94 - 0.25, FZ, { fit: 0.5 });
+  model(h1, 'side_table_01', 14.55, 3.94 - 0.25, FZ, { fit: 0.5 });
+  tableLamp(h1, 'Lampara_1', 12.45, 3.7, FZ + 0.5, 'ceramica', M, lamps);
+  tableLamp(h1, 'Lampara_2', 14.55, 3.7, FZ + 0.5, 'ceramica', M, lamps);
+  painting(h1, 'Cuadro_Hab1', 13.52, 3.94, FZ + 1.95, 1.2, 0.7, 'S', 'abstracto', 8, M, 'black');
   RB(h1, 'Escritorio', 14.3, 1.2, FZ + 0.72, 0.5, 1.4, 0.04, M.walnut, 0.008);
   B(h1, 'Escritorio_Pata_1', 14.32, 1.25, FZ, 0.46, 0.04, 0.72, M.brass);
   B(h1, 'Escritorio_Pata_2', 14.32, 2.51, FZ, 0.46, 0.04, 0.72, M.brass);
   curvedChair(h1, 'Silla_Escritorio', 14.0, 1.9, 90, M, M.leather);
-  vase(h1, 'Jarron_Escritorio', 14.55, 1.4, FZ + 0.76, 'botella', M, 0.7);
+  model(h1, 'ceramic_vase_01', 14.55, 1.45, FZ + 0.76, { height: 0.3 });
   books(h1, 'Libros_Escritorio', 14.55, 2.3, FZ + 0.76, M, 3, 90);
   curtains(h1, 'Cortinas_Hab1', 12.25, 0.2, 'x', 1.6, 'N', M, 0.42);
   plantX(h1, 'Monstera_Hab1', 11.8, 0.6, FZ, 'monstera', M, 0.9, 13, 'basket');
@@ -402,7 +385,7 @@ export function interiors(F, M, lamps) {
   B(cl, 'Cuerpo', 12.4, 7.34, FZ, 2.4, 0.6, 2.4, M.oak);
   for (let k = 0; k < 4; k++) B(cl, `Tirador_${k}`, 12.68 + k * 0.6, 7.33, FZ + 0.9, 0.015, 0.012, 0.6, M.black);
   RB(h2, 'Banca_Ventana', 14.3, 5.2, FZ, 0.5, 1.6, 0.45, M.leather, 0.04);
-  RB(h2, 'Cojin_Banca', 14.55, 5.5, FZ + 0.45, 0.14, 0.42, 0.38, M.jacquardOlive, 0.06);
+  model(h2, 'throw_pillows_01', 14.55, 6.0, FZ + 0.45, { rot: -90, fit: 0.8 });
   curtains(h2, 'Cortinas_Hab2', 14.8, 5.2, 'y', 1.6, 'W', M, 0.38);
   plantX(h2, 'Sansevieria_Hab2', 14.45, 6.95, FZ, 'sansevieria', M, 0.85, 21, 'terracotta');
 
@@ -429,7 +412,7 @@ export function interiors(F, M, lamps) {
   B(ve, 'Closet_Oeste', 11.45, 8.1, FZ, 0.6, 1.85, 2.4, M.walnut);
   for (let k = 0; k < 3; k++) B(ve, `Repisa_LED_${k}`, 12.05, 8.2 + k * 0.6, FZ + 1.6, 0.006, 0.5, 0.02, M.led, false);
   B(ve, 'Closet_Sur', 12.05, 8.06, FZ, 0.89, 0.55, 2.4, M.walnutDark);
-  cyl(ve, 'Puff', 12.5, 9.5, FZ, 0.23, 0.42, M.leather, 40);
+  cyl(ve, 'Puff', 12.45, 8.95, FZ, 0.23, 0.42, M.leather, 40);
   B(ve, 'Espejo', 12.88, 10.35, FZ + 0.2, 0.01, 0.5, 1.9, M.mirror);
 
   /* ---------- BAÑO SUITE ---------- */
@@ -457,12 +440,12 @@ export function interiors(F, M, lamps) {
   B(bo, 'Piso_Marmol', 7.06, 8.06, FZ, 1.58, 2.08, 0.008, M.marble);
   B(bo, 'Vidrio_Ducha', 7.06, 9.0, FZ, 0.9, 0.01, 2.0, M.showerGlass, false);
   cyl(bo, 'Regadera', 7.6, 8.35, FZ + 2.1, 0.12, 0.02, M.brass, 32);
-  B(bo, 'Mueble_Lavamanos', 7.06, 9.15, FZ + 0.35, 0.5, 0.8, 0.45, M.walnut);
-  B(bo, 'Meson', 7.06, 9.15, FZ + 0.8, 0.52, 0.8, 0.04, M.marble);
-  lathe(bo, 'Lavamanos', [[0, 0.09], [0.04, 0.14], [0.12, 0.17]], 7.3, 9.55, FZ + 0.84, M.porcelain);
-  roundMirror(bo, 'Espejo_Redondo', 7.06, 9.55, FZ + 1.55, 0.3, 'E', M);
-  vase(bo, 'Jarron_Bano', 7.3, 9.25, FZ + 0.84, 'globo', M, 0.5);
-  toilet(bo, 8.0, 9.3, M);
+  B(bo, 'Mueble_Lavamanos', 7.06, 9.02, FZ + 0.35, 0.5, 0.4, 0.45, M.walnut);
+  B(bo, 'Meson', 7.06, 9.02, FZ + 0.8, 0.52, 0.4, 0.04, M.marble);
+  lathe(bo, 'Lavamanos', [[0, 0.08], [0.04, 0.13], [0.12, 0.155]], 7.3, 9.22, FZ + 0.84, M.porcelain);
+  roundMirror(bo, 'Espejo_Redondo', 7.06, 9.22, FZ + 1.55, 0.28, 'E', M);
+  model(bo, 'ceramic_vase_03', 7.13, 9.1, FZ + 0.84, { height: 0.22 });
+  toilet(bo, 8.01, 9.0, M);
 
   /* ---------- ROPAS ---------- */
   const rp = grp(F, 'Ropas');
@@ -470,19 +453,20 @@ export function interiors(F, M, lamps) {
   RB(rp, 'Secadora', 9.5, 8.1, FZ, 0.62, 0.62, 0.85, M.porcelain, 0.03);
   B(rp, 'Repisa', 8.8, 8.06, FZ + 1.3, 1.35, 0.35, 0.03, M.oak);
   B(rp, 'Alacena', 8.8, 8.06, FZ + 1.7, 1.35, 0.35, 0.7, M.oak);
-  lathe(rp, 'Canasto_Ropa', [[0, 0.16], [0.45, 0.2]], 9.8, 9.6, FZ, M.cane, 32);
+  lathe(rp, 'Canasto_Ropa', [[0, 0.16], [0.45, 0.2]], 8.98, 9.0, FZ, M.cane, 32);
 
   /* ---------- CORREDOR (exterior cubierto) ---------- */
   const co = grp(F, 'Corredor_Deco');
   hammock(co, 'Hamaca', 0.35, 3.95, 1.75, 6.75, FZ + 1.45, M);
-  loungeChair(co, 'Silla_Corredor_1', 8.3, 1.35, 0, M, M.linenCream, M.teak);
-  loungeChair(co, 'Silla_Corredor_2', 9.75, 1.35, 0, M, M.linenCream, M.teak);
+  model(co, 'Rockingchair_01', 8.3, 1.4, FZ, { rot: 15 });
+  model(co, 'Rockingchair_01', 9.75, 1.4, FZ, { rot: -15 });
+  model(co, 'wooden_lantern_01', 7.0, 2.2, FZ);
+  model(co, 'potted_plant_02', 10.6, 2.0, FZ);
   cyl(co, 'Mesita_Corredor', 9.03, 1.55, FZ, 0.25, 0.42, M.teak, 40);
   vase(co, 'Jarron_Corredor', 9.03, 1.55, FZ + 0.42, 'globo', M, 0.7);
   plantX(co, 'Palma_Esquina', 0.75, 0.8, FZ, 'palma', M, 1.3, 61, 'terracotta');
   plantX(co, 'Sansevieria_Puerta_1', 4.6, 1.05, FZ, 'sansevieria', M, 1.0, 62, 'terracotta');
   plantX(co, 'Sansevieria_Puerta_2', 6.65, 1.05, FZ, 'sansevieria', M, 1.0, 63, 'terracotta');
-  plantX(co, 'Sansevieria_Esquina', 10.75, 2.1, FZ, 'sansevieria', M, 1.1, 64, 'terracotta');
   lantern(co, 'Farol_Puerta_1', 4.75, 2.43, FZ + 2.0, 'S', M, lamps);
   lantern(co, 'Farol_Puerta_2', 6.5, 2.43, FZ + 2.0, 'S', M, lamps);
   lantern(co, 'Farol_Lateral_1', 1.8, 4.5, FZ + 2.0, 'W', M, lamps);

@@ -7,7 +7,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { makeMaterials } from './materials.js';
-import { buildHouse, FZ } from './house.js';
+import { buildHouse, FZ, DOORS } from './house.js';
+import { modelManager } from './models.js';
 import { P } from './geo.js';
 import { VIEWS, TOUR } from './views.js';
 import { initGallery } from './gallery.js';
@@ -59,6 +60,7 @@ const lampLights = house.lamps.map((l) => {
   return p;
 });
 
+const allLamps = () => lampLights.concat(house.lamps.lateLights);
 let skybox = null;
 new HDRLoader().load(`${import.meta.env.BASE_URL}hdri/alps_field_2k.hdr`, (t) => {
   t.mapping = THREE.EquirectangularReflectionMapping;
@@ -116,7 +118,7 @@ function applyMood(name) {
   scene.environmentIntensity = m.env;
   if (skybox) skybox.material.color.setScalar(m.bg);
   hemi.intensity = name === 'noche' ? 0.03 : 0.25;
-  lampLights.forEach((l) => { l.intensity = l.userData.base * m.lamps; l.visible = m.lamps > 0; });
+  allLamps().forEach((l) => { l.intensity = l.userData.base * m.lamps; l.visible = m.lamps > 0; });
   M.emissive.forEach((e) => (e.emissiveIntensity = m.emis));
   baseExposure = m.exp;
   renderer.toneMappingExposure = baseExposure;
@@ -328,7 +330,8 @@ async function walkTo(clientX, clientY) {
 
 // Teclado y pad en pantalla: caminar, girar, subir (Espacio) y bajar (Shift)
 const walk = { f: 0, r: 0, turn: 0, u: 0 };
-const keymap = { ArrowUp: ['f', 1], KeyW: ['f', 1], ArrowDown: ['f', -1], KeyS: ['f', -1],
+// Flechas ↑ ↓ (y Espacio / Shift) suben y bajan la cámara; W / S avanzan y retroceden; ← → giran
+const keymap = { ArrowUp: ['u', 1], KeyW: ['f', 1], ArrowDown: ['u', -1], KeyS: ['f', -1],
   ArrowLeft: ['turn', 1], KeyA: ['r', -1], ArrowRight: ['turn', -1], KeyD: ['r', 1], KeyQ: ['turn', 1], KeyE: ['turn', -1],
   Space: ['u', 1], ShiftLeft: ['u', -1], ShiftRight: ['u', -1] };
 window.addEventListener('keydown', (e) => { const k = keymap[e.code]; if (k && !e.repeat) { walk[k[0]] = k[1]; e.preventDefault(); } });
@@ -453,12 +456,14 @@ if (params.get('noui') === '1') document.body.classList.add('noui');
 initGallery($('#gallery'));
 
 // Solo para pruebas automáticas (?debug=1)
-if (params.get('debug') === '1') window.__debug = { camera, controls, getMode: () => mode, walkTo };
+if (params.get('debug') === '1') window.__debug = { camera, controls, getMode: () => mode, walkTo, scene, doors: DOORS, furniture: house.layers.furniture };
 
 /* ---------- Carga ---------- */
 THREE.DefaultLoadingManager.onProgress = (_u, loaded, total) => {
   $('#loader-bar').style.width = `${Math.round((loaded / total) * 100)}%`;
 };
+// Los muebles 3D cargan en segundo plano; al terminar se aplican sus luces
+modelManager.onLoad = () => { applyMood(currentMood); window.__modelsReady = true; };
 THREE.DefaultLoadingManager.onLoad = () => {
   document.body.classList.add('ready');
   setTimeout(() => (window.__ready = true), 400);
@@ -476,6 +481,6 @@ renderer.setAnimationLoop(() => {
   else camera.lookAt(controls.target);
   // velas que titilan
   const t = clock.elapsedTime;
-  lampLights.forEach((l, i) => { if (l.userData.flicker && l.visible) l.intensity = l.userData.base * MOODS[currentMood].lamps * (0.85 + 0.15 * Math.sin(t * 9 + i * 3) * Math.sin(t * 13 + i)); });
+  allLamps().forEach((l, i) => { if (l.userData.flicker && l.visible) l.intensity = l.userData.base * MOODS[currentMood].lamps * (0.85 + 0.15 * Math.sin(t * 9 + i * 3) * Math.sin(t * 13 + i)); });
   composer.render();
 });

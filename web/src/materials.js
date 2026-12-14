@@ -49,6 +49,21 @@ function caneMaterial() {
   return new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.4, roughness: 0.8, side: THREE.DoubleSide });
 }
 
+// Tela con brillo de fibra (sheen): se ve como tela real y no como plástico
+function fabric(id, tile, color, o = {}) {
+  return new THREE.MeshPhysicalMaterial({
+    color,
+    map: o.withMap ? tex(id, 'diff', tile, true) : null,
+    normalMap: tex(id, 'nor', tile, false),
+    normalScale: new THREE.Vector2(1.4, 1.4),
+    roughnessMap: tex(id, 'rough', tile, false),
+    roughness: 1,
+    sheen: o.sheen ?? 0.6,
+    sheenRoughness: o.sheenRoughness ?? 0.7,
+    sheenColor: new THREE.Color(o.sheenColor || color).lerp(new THREE.Color('#ffffff'), o.sheenColor ? 0 : 0.35),
+  });
+}
+
 const std = (color, roughness = 0.6, metalness = 0, extra = {}) =>
   new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
 
@@ -76,17 +91,17 @@ export function makeMaterials() {
     mirror: std('#aeb6b9', 0.12, 0.7, { envMapIntensity: 0.18 }), // interior: casi no refleja el cielo de afuera
     porcelain: std('#f7f7f4', 0.12, 0),
     // Textiles (texturas escaneadas: bouclé, algodón waffle, popelina, jacquard, cuero, yute)
-    linenCream: pbr('curly_teddy_natural', 0.33, { color: '#fffaf2' }),          // bouclé: sofás, sillas
-    linenWhite: pbr('waffle_pique_cotton', 0.28, { color: '#fbfaf6' }, false),   // colchón, almohadas
-    linenSand: pbr('stretch_poplin', 0.29, { color: '#ddd0ba' }, false),         // edredón
-    linenOlive: pbr('poly_wool_herringbone', 0.27, { color: '#868b5e' }, false),
-    linenSage: pbr('curly_teddy_natural', 0.33, { color: '#c9cfae' }),
-    linenBlue: pbr('poly_wool_herringbone', 0.27, { color: '#8798a4' }, false),
-    velvetTerra: pbr('scuba_suede', 0.28, { color: '#a4573a', roughness: 0.75 }, false),
-    velvetOlive: pbr('scuba_suede', 0.28, { color: '#62663f', roughness: 0.75 }, false),
-    jacquardTerra: pbr('quatrefoil_jacquard_fabric', 0.28, { color: '#b86a48' }, false),
-    jacquardOlive: pbr('quatrefoil_jacquard_fabric', 0.28, { color: '#7f845a' }, false),
-    jacquardCream: pbr('quatrefoil_jacquard_fabric', 0.28, { color: '#e8dcc6' }, false),
+    linenCream: fabric('curly_teddy_natural', 0.22, '#f3ecdf', { withMap: true, sheen: 0.6 }),   // bouclé: sofás, sillas
+    linenWhite: fabric('waffle_pique_cotton', 0.18, '#fbfaf6', { sheen: 0.4 }),                   // colchón, almohadas
+    linenSand: fabric('stretch_poplin', 0.2, '#ddd0ba', { sheen: 0.5 }),                          // edredón
+    linenOlive: fabric('poly_wool_herringbone', 0.2, '#7e8358', { sheen: 0.5 }),
+    linenSage: fabric('rough_linen', 0.18, '#b9bf9c', { sheen: 0.5 }),
+    linenBlue: fabric('poly_wool_herringbone', 0.2, '#7f909c', { sheen: 0.5 }),
+    velvetTerra: fabric('velour_velvet', 0.2, '#93492e', { sheen: 1, sheenRoughness: 0.35, sheenColor: '#e8a27e' }),
+    velvetOlive: fabric('velour_velvet', 0.2, '#545a35', { sheen: 1, sheenRoughness: 0.35, sheenColor: '#b8c08a' }),
+    jacquardTerra: fabric('quatrefoil_jacquard_fabric', 0.2, '#b86a48', { sheen: 0.7 }),
+    jacquardOlive: fabric('quatrefoil_jacquard_fabric', 0.2, '#7f845a', { sheen: 0.7 }),
+    jacquardCream: fabric('quatrefoil_jacquard_fabric', 0.2, '#ebe0cb', { sheen: 0.7 }),
     leather: pbr('brown_leather', 0.4, { color: '#ffe2c8' }),
     rugSand: pbr('poly_wool_herringbone', 0.4, { color: '#ddd0b8' }, false),
     rugWoven: pbr('hessian_380', 0.35, { color: '#efe3d0' }),

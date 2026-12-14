@@ -13,12 +13,14 @@ casa_la_peña/
     │   ├── house.js        La casa: muros, vanos, corredor y cubierta (medidas del plano)
     │   ├── interiors.js    Mobiliario por espacio (cada uno con su estilo)
     │   ├── decor.js        Cuadros, cortinas, plantas, lámparas, cerámicas, hamaca
+    │   ├── models.js       Carga de muebles 3D reales (glTF) en segundo plano
     │   ├── materials.js    Materiales PBR con texturas reales
     │   ├── views.js        Puntos de vista y guion del recorrido / video
     │   ├── main.js         Render, luz (día / atardecer / noche), navegación, grabación de video
     │   └── gallery.js      Sección Multimedia
     ├── public/
     │   ├── media/          planos/, renders/, videos/  (la galería se arma sola)
+    │   ├── models/         Muebles y objetos 3D CC0 de Poly Haven (glTF)
     │   ├── textures/       Texturas CC0 de Poly Haven
     │   └── hdri/           Cielo HDRI CC0 de Poly Haven
     └── scripts/media-manifest.mjs
@@ -40,7 +42,8 @@ Funciona en computador (mouse o touchpad) y en celular.
 - **Mirar alrededor (adentro):** arrastra; giras la cabeza sin moverte, como en Street View. Sin inercia.
 - **Caminar hasta un punto:** doble clic o doble toque en el piso o en un mueble.
 - **Avanzar / retroceder:** rueda del mouse, dos dedos en el touchpad o pellizco en el celular.
-- **Teclado:** flechas o W A S D para caminar · Espacio sube la cámara · Shift la baja.
+- **Teclado:** ↑ sube la cámara · ↓ la baja · ← → giran · W / S avanzan y retroceden (Espacio y Shift también suben y bajan).
+- **Pantalla:** ▲ ▼ suben y bajan la cámara · ⟲ ⟳ giran.
 - **Afuera** (Fachada, Aérea, Maqueta): arrastrar gira alrededor de la casa.
 - **Sin techo** muestra la distribución; **Día / Atardecer / Noche** cambia la luz.
 
@@ -60,4 +63,10 @@ Vercel o Cloudflare Pages (la configuración usa rutas relativas).
 
 ## Créditos
 
-Texturas y HDRI: [Poly Haven](https://polyhaven.com) (CC0).
+Texturas, HDRI y modelos 3D (sillas, butacas, mesas, mueble de TV, mecedoras, lámparas,
+jarrones, plantas): [Poly Haven](https://polyhaven.com) (CC0).
+
+## Verificación de puertas
+
+Ningún mueble debe invadir el paso de una puerta: `house.js` registra cada puerta en `DOORS`
+y con `?debug=1` se puede revisar que la zona de 70 cm a cada lado esté libre.
