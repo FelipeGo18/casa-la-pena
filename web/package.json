@@ -1,0 +1,19 @@
+{
+  "name": "casa-la-pena",
+  "version": "0.1.0",
+  "description": "Recorrido 3D y multimedia de la Casa La Peña",
+  "scripts": {
+    "dev": "node scripts/media-manifest.mjs && vite",
+    "build": "node scripts/media-manifest.mjs && vite build",
+    "preview": "vite preview",
+    "media": "node scripts/media-manifest.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  },
+  "private": true
+}

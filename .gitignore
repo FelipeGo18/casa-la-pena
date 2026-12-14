@@ -1,0 +1,9 @@
+node_modules/
+web/dist/
+# Generados por scripts/media-manifest.mjs en cada build
+web/public/media/manifest.json
+web/public/media/modelos/
+.DS_Store
+Thumbs.db
+*.log
+.env

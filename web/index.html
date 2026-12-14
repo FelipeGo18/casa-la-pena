@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casa La Peña · Recorrido 3D</title>
+    <meta name="description" content="Recorrido 3D, planos, renders y videos de la Casa La Peña (Km 3.5 vía La Peña–Pacho)." />
+  </head>
+  <body data-tab="tour">
+    <div id="viewer"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <h1>Casa La Peña</h1>
+        <span>Km 3.5 vía La Peña–Pacho</span>
+      </div>
+      <nav class="tabs">
+        <button class="on" data-tab="tour">Recorrido 3D</button>
+        <button data-tab="media">Multimedia</button>
+      </nav>
+    </header>
+
+    <aside class="tools">
+      <div class="seg" role="group" aria-label="Luz">
+        <button data-mood="dia">Día</button>
+        <button data-mood="atardecer">Atardecer</button>
+        <button data-mood="noche">Noche</button>
+      </div>
+      <button id="btn-techo" title="Quitar techo para ver la distribución">Sin techo</button>
+      <button id="btn-tour" title="Recorrido automático por la casa">▶ Recorrido</button>
+      <button id="btn-video" title="Graba el recorrido en video 1080p">● Grabar video</button>
+      <button id="btn-foto" title="Descarga una imagen de esta vista">Foto</button>
+      <button id="btn-help" class="round" title="Cómo moverse">?</button>
+    </aside>
+
+    <div class="bottom">
+      <div id="room-label"></div>
+      <nav id="views" class="chips"></nav>
+    </div>
+
+    <div class="pad" aria-label="Caminar">
+      <button data-walk="f:1" aria-label="Avanzar">▲</button>
+      <button data-walk="turn:1" aria-label="Girar a la izquierda">⟲</button>
+      <button data-walk="turn:-1" aria-label="Girar a la derecha">⟳</button>
+      <button data-walk="f:-1" aria-label="Retroceder">▼</button>
+    </div>
+
+    <div id="help">
+      <div class="card">
+        <h3>Cómo moverse (touchpad)</h3>
+        <ul>
+          <li><b>Toca un espacio</b> en la barra de abajo para ir directo: Sala, Cocina, Suite…</li>
+          <li><b>Mirar alrededor:</b> mantén presionado el touchpad (o el botón izquierdo) y arrastra.</li>
+          <li><b>Acercar / alejar:</b> desliza con dos dedos, o pellizca.</li>
+          <li><b>Caminar:</b> flechas ▲ ▼ ⟲ ⟳ en pantalla, o las flechas del teclado / W A S D.</li>
+          <li><b>Sin techo:</b> quita la cubierta para ver toda la distribución.</li>
+          <li><b>▶ Recorrido:</b> paseo automático. <b>● Grabar video:</b> lo descarga en 1080p.</li>
+        </ul>
+        <small>Toca fuera para cerrar.</small>
+      </div>
+    </div>
+
+    <main id="gallery"></main>
+
+    <div id="loader">
+      <div>
+        <h1>Casa La Peña</h1>
+        <div class="bar"><i id="loader-bar"></i></div>
+        <small>Cargando texturas y cielo…</small>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
